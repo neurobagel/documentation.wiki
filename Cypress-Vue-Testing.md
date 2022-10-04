@@ -17,16 +17,16 @@ Our Nuxt-based annotation tool uses the Cypress JavaScript testing framework for
 ## How to Write a Test
 
 1. Determine what kind of test you're writing: end to end or component
-  a. If creating a brand new set of tests, create a js file in the appropriate folder using the `.cy.js` file extension
+  - If creating a brand new set of tests, create a js file in the appropriate folder using the `.cy.js` file extension
 2. Create `describe`, `context`, and `it` functions.
-  a. `describe` is a container function mostly used to the describe the suite of tests in the file
-  b. `context` is a container function used to group different kinds of tests within the file and also is used to describe that context
-  c. `it` defines the individual, specific test you are writing
+  - `describe` is a container function mostly used to the describe the suite of tests in the file
+  - `context` is a container function used to group different kinds of tests within the file and also is used to describe that context
+  - `it` defines the individual, specific test you are writing
 3. Both `describe` and `context` can contain `beforeEach` functions that will be run before every `context` or before every `it`, respectively
-  a. Use the `appSetup` function in your `beforeEach` for the `describe` function. This calls a set of common app configuration commands.
+  - Use the `appSetup` function in your `beforeEach` for the `describe` function. This calls a set of common app configuration commands.
 4. Writing individual tests
-  a. Tests contain three primary sections: setup, action, and assert. They can be repeated as needed depending on the complexity of the test. But a good guideline to follow is to keep tests as simple as possible.
-  b. It is possible to work with multiple datasets for one test file. The paradigm that has been setup can be seen, for example, in `annotation-pagetests.cy.js`. The idea is that you utilize json files in the `fixtures` folder that describe each dataset and can use functions `datasetMeetsTestCriteria` and `loadAppState` to reflect both the data needs of your test and the dataset that's being used for the test.
+  - Tests contain three primary sections: setup, action, and assert. They can be repeated as needed depending on the complexity of the test. But a good guideline to follow is to keep tests as simple as possible.
+  - It is possible to work with multiple datasets for one test file. The paradigm that has been setup can be seen, for example, in `annotation-pagetests.cy.js`. The idea is that you utilize json files in the `fixtures` folder that describe each dataset and can use functions `datasetMeetsTestCriteria` and `loadAppState` to reflect both the data needs of your test and the dataset that's being used for the test.
 
 ## Further Tips
 
