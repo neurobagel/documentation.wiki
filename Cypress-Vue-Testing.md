@@ -78,7 +78,7 @@ This function gets the Vuex store state to where it needs to be for a particular
 
 End to end (e2e) tests are split between two folders: `app` and `page`. The `app` folder is where full and semi-e2e test files should be placed. A 'full' e2e test moves from the home page to the download page while a `semi-` e2e test may start with any page and end with any page. The idea here is to test functionality on one page, navigate through its interface, and test its output(s) on subsequent pages. The `page` folder is where page-specific tests should be placed. These are tests that are more focused on testing all of the components on a page and their interactions. For the purpose of these tests, the state of the app needed to begin testing the page is loaded programmatically (See `loadAppState` below for description.)
 
-### Component Testing
+## Component Testing
 
 In contrast to end to end testing in Cypress, component testing requires a slightly different mindset. Below are some important things to keep in mind when creating a component for testing and when setting up the actual test itself.
 
