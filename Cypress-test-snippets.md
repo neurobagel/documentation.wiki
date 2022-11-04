@@ -16,7 +16,7 @@ Also take a look at:
 
 Also note that we are using Vue2 (specifically Nuxt2) and that many docs now start assuming that you use Vue3 (and thus different store libraries, component APIs, test library version, etc). So sometimes examples may be written for Vue3 and not work for us on Vue2.
 
-### Pass info in
+### Pass info into the component
 When a component relies on information being passed to it by other parts of the app,
 then we need to 
 1. simulate ("mock") this information when the component is tested
@@ -33,7 +33,7 @@ Components in Vue can receive information in a number of different ways:
 Below are examples for how you can mock each of these and pass them to the 
 component during a component test.
 
-### pass a prop
+#### pass a prop
 ```javascript
 cy.mount(myComponent, {  
     propsData: {
@@ -43,7 +43,7 @@ cy.mount(myComponent, {
 );
 ```
 
-### pass a vuex Getter
+#### pass a vuex Getter
 ```javascript
 cy.mount(myComponent, {  
     computed: {
@@ -54,7 +54,7 @@ cy.mount(myComponent, {
 );
 ```
 
-### pass a vuex Getter that takes an argument
+#### pass a vuex Getter that takes an argument
 ```javascript
 cy.mount(myComponent, {  
     computed: {
@@ -65,7 +65,7 @@ cy.mount(myComponent, {
 );
 ```
 
-### pass a vuex state object
+#### pass a vuex state object
 ```javascript
 cy.mount(myComponent, {  
     mocks: {
@@ -76,7 +76,24 @@ cy.mount(myComponent, {
 );
 ```
 
-### listen to a vuex state mutation being committed
+### Respond to information coming out of the component
+
+Components may have to send information to other parts of the app when certain events occur
+or conditions are met. When the component is tested in isolation during a component test,
+these other parts of the app don't exist. However, during a component test we only care about the component.
+So the only thing we need to test is that the component emits the right type of information
+in the right situations. We don't have to simuate other parts and how they would respond to 
+this information (this is done during full integration tests instead). 
+
+As with passing data to components, there are different ways data can come out of components:
+
+- emitted events
+- store mutations and actions
+
+Below are some snippets for how you can listen to these types of data flows in a component test.
+
+
+#### listen to a vuex state mutation being committed
 ```javascript
 const mockStore = {  
     commit: () => {  
@@ -96,7 +113,7 @@ cy.get("@commitSpy").should('have.been.calledOnce');
 You can chain assertions off of `should`, see [the docs](https://docs.cypress.io/guides/references/assertions#Sinon-Chai).
 
 
-### Listen to a vuex state action being dispatched
+#### Listen to a vuex state action being dispatched
 ```javascript
 const mockStore = {  
     dispatch: () => {  
@@ -115,7 +132,7 @@ cy.get("@commitSpy").should('have.been.calledOnce');
 ```
 
 
-### Check that a specific payload was sent with the mutation / action
+#### Check that a specific payload was sent with the mutation / action
 ```javascript
 const mockStore = {  
     commit: () => {  
