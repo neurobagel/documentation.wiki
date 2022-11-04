@@ -33,47 +33,59 @@ Components in Vue can receive information in a number of different ways:
 Below are examples for how you can mock each of these and pass them to the 
 component during a component test.
 
-#### pass a prop
+#### Import a Component
+
 ```javascript
-cy.mount(myComponent, {  
+import ComponentName from "~/components/component-name.vue";
+```
+
+#### Pass a Prop
+```javascript
+cy.mount(ComponentName, {  
     propsData: {
-      "myProp": "hasSomeValue"
-      }
+        myProp: "hasSomeValue"
     }
-);
+});
 ```
 
-#### pass a vuex Getter
+#### Import Plugins
 ```javascript
-cy.mount(myComponent, {  
+cy.mount(ComponentName, {
+    plugins: ["bootstrap-vue", "vue-select"]
+});
+
+#### Pass a Vuex Getter
+```javascript
+cy.mount(ComponentName, {  
     computed: {
-      myGetter: () => {
-          return "myGetterValue"
+        myGetter: () => {
+            return "myGetterValue";
+        }
+    }
+});
+```
+
+#### Pass a Vuex Getter that Takes an Argument (or Simulating a mapGetters Field)
+```javascript
+cy.mount(ComponentName, {  
+    computed: {
+        myGetter: () => (myGetterArgument) {
+            const myReturnValue = doSomethingWith(myGetterArgument);
+            return myReturnValue;
         }
     }
 );
 ```
 
-#### pass a vuex Getter that takes an argument
+#### Pass a Vuex State Field (or Simulating a mapState Field)
 ```javascript
-cy.mount(myComponent, {  
-    computed: {
-      myGetter: () => (myGetterArgument) {
-          return "myReturnedValue" + myGetterArgument
-        }
-    }
-);
-```
-
-#### pass a vuex state object
-```javascript
-cy.mount(myComponent, {  
+cy.mount(ComponentName, {  
     mocks: {
-      $store: {
-        state: { myStateObject: "myStateValue" }
-      }
+        $store: {
+            state: { myStateField: "myStateValue" }
+        }
     }
-);
+});
 ```
 
 ### Respond to information coming out of the component
@@ -93,59 +105,92 @@ As with passing data to components, there are different ways data can come out o
 Below are some snippets for how you can listen to these types of data flows in a component test.
 
 
-#### listen to a vuex state mutation being committed
+#### Listen to a Vuex State Mutation Being Committed
 ```javascript
 const mockStore = {  
-    commit: () => {  
-    }  
+    commit: () => { }  
 };  
-cy.spy(mockStore, 'commit').as('commitSpy');
+cy.spy(mockStore, "commit").as("commitSpy");
 
-cy.mount(myComponent, {  
+cy.mount(ComponentName, {  
     mocks: {  
-      $store: mockStore  
+        $store: mockStore  
     }
-);
+});
 
-cy.get("something").click(); // or do something to evoke the mutation
-cy.get("@commitSpy").should('have.been.calledOnce');
+cy.get("something").click(); // Or, do something to evoke the mutation
+cy.get("@commitSpy").should("have.been.calledOnce");
 ```
 You can chain assertions off of `should`, see [the docs](https://docs.cypress.io/guides/references/assertions#Sinon-Chai).
 
 
-#### Listen to a vuex state action being dispatched
+#### Listen to a Vuex State Action Being Dispatched
 ```javascript
 const mockStore = {  
-    dispatch: () => {  
-    }  
+    dispatch: () => { }  
 };  
-cy.spy(mockStore, 'dispatch').as('dispatchSpy');
+cy.spy(mockStore, "dispatch").as("dispatchSpy");
 
-cy.mount(myComponent, {  
+cy.mount(ComponentName, {  
     mocks: {  
-      $store: mockStore  
+        $store: mockStore  
     }
-);
+});
 
-cy.get("something").click(); // or do something to evoke the mutation
-cy.get("@commitSpy").should('have.been.calledOnce');
+cy.get("something").click(); // Or, do something to evoke the mutation
+cy.get("@commitSpy").should("have.been.calledOnce");
 ```
 
-
-#### Check that a specific payload was sent with the mutation / action
+#### Check that a Specific Payload was Sent with the Mutation / Action
 ```javascript
 const mockStore = {  
-    commit: () => {  
-    }  
+    commit: () => { }  
 };  
-cy.spy(mockStore, 'commit').as('commitSpy');
+cy.spy(mockStore, "commit").as("commitSpy");
 
-cy.mount(myComponent, {  
+cy.mount(ComponentName, {  
     mocks: {  
-      $store: mockStore  
+        $store: mockStore  
     }
-);
+});
 
-cy.get("something").click(); // or do something to evoke the mutation
+cy.get("something").click(); // Or, do something to evoke the mutation
 cy.get("@commitSpy").should("have.been.calledWith", "myMutationName", {value: "My arbitrary payload object"});
+```
+
+#### Listen for an emitted event
+```javascript
+
+const mySpy = cy.spy().as("mySpy");
+cy.mount(ComponentName, {
+    listeners: {
+        emitEventName: mySpy,
+    }
+});
+
+// Perform an interaction to evoke the emit
+cy.get(`.<class-name>`).click();
+
+// Check to see if emit was called
+cy.get("@mySpy").should("have.been.called");
+
+```
+
+#### Check an emitted event's payload
+```javascript
+
+const mySpy = cy.spy().as("mySpy");
+cy.mount(ComponentName, {
+    listeners: {
+        emitEventName: mySpy,
+    }
+});
+
+// Perform an interaction to evoke the emit
+cy.get(`.<class-name>`).click();
+
+// Check to see if emit was called with the correct payload
+cy.get("@mySpy").should("have.been.calledWith", {
+    payloadKey: "payLoadValue"
+});
 ```
