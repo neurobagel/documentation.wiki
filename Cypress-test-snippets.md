@@ -174,7 +174,7 @@ cy.get(`.<class-name>`).click();
 // Check to see if emit was called
 cy.get("@mySpy").should("have.been.called");
 
-// Something to note is that `emitEventName` must maintain the type of case used by the component (i.e. kebab-case, or camel case)
+// Something to note is that 'emitEventName' must maintain the type of case used by the component (i.e. kebab-case, or camel case)
 ```
 
 #### Check an emitted event's payload
@@ -194,5 +194,5 @@ cy.get("@mySpy").should("have.been.calledWith", {
     payloadField: "payLoadValue"
 });
 
-// Something to note is that `emitEventName` must maintain the type of case used by the component (i.e. kebab-case, or camel case)
+// Something to note is that 'emitEventName' must maintain the type of case used by the component (i.e. kebab-case, or camel case)
 ```
