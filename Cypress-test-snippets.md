@@ -1,32 +1,31 @@
 ## Cypress Component test snippets
 
-Cypress mounts the component using the vue-test-utils library.
-That means, even if the cypress documentation doesn't say so,
-you can use anything that the vue-test-utils documentation has
+Cypress mounts the component using the [vue-test-utils](https://v1.test-utils.vuejs.org/) library.
+That means, even if the Cypress documentation doesn't say so,
+you can use anything that the `vue-test-utils` documentation has
 enabled. 
 
-For example, cypress doesn't tell you how to write `listeners` for
+For example, Cypress doesn't tell you how to write `listeners` for
 events emitted by your component, but you can look up in the 
 [vue-test-utils docs](https://v1.test-utils.vuejs.org/api/options.html) how to do it.
 
 Also take a look at:
-- the [cypress component test docs](https://docs.cypress.io/guides/component-testing/quickstart-vue) (somewhat incomplete)
-- [vue-test-utils mount docs](https://v1.test-utils.vuejs.org/api/#mount) (remember that cypress has a slightly different syntax for assertions, using the `cy.xyz()` commands)
-- the [Vue testing handbook](https://lmiller1990.github.io/vue-testing-handbook/vuex-in-components.html) (has some nice patterns, but not for cypress)
+- the [Cypress component test docs](https://docs.cypress.io/guides/component-testing/quickstart-vue) (somewhat incomplete)
+- [vue-test-utils mount docs](https://v1.test-utils.vuejs.org/api/#mount) (Recall that Cypress has a slightly different syntax for assertions, using the `cy.xyz()` commands.)
+- the [Vue testing handbook](https://lmiller1990.github.io/vue-testing-handbook/vuex-in-components.html) (This has some nice patterns, but is not specifically for Cypress.)
 
 Also note that we are using Vue2 (specifically Nuxt2) and that many docs now start assuming that you use Vue3 (and thus different store libraries, component APIs, test library version, etc). So sometimes examples may be written for Vue3 and not work for us on Vue2.
 
-### Pass info into the component
-When a component relies on information being passed to it by other parts of the app,
-then we need to 
-1. simulate ("mock") this information when the component is tested
+### Pass Info Into the Component
+When a component relies on information being passed to it by other parts of the app, then we need to:
+1. Simulate ("mock") this information when the component is tested
 in isolation during a component test. 
-2. pass the simulated information to the component in a way that 
-looks as if it came from the expected source
+2. Pass the simulated information to the component in a way that 
+looks as if it came from the expected source.
 
 Components in Vue can receive information in a number of different ways:
 - as props
-- via provide / inject
+- via `provide` / `inject`
 - from a global store
 - ...
 
