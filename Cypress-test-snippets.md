@@ -1,4 +1,21 @@
 ## Cypress Component test snippets
+
+Cypress mounts the component using the vue-test-utils library.
+That means, even if the cypress documentation doesn't say so,
+you can use anything that the vue-test-utils documentation has
+enabled. 
+
+For example, cypress doesn't tell you how to write `listeners` for
+events emitted by your component, but you can look up in the 
+[vue-test-utils docs](https://v1.test-utils.vuejs.org/api/options.html) how to do it.
+
+Also take a look at:
+- the [cypress component test docs](https://docs.cypress.io/guides/component-testing/quickstart-vue) (somewhat incomplete)
+- [vue-test-utils mount docs](https://v1.test-utils.vuejs.org/api/#mount) (remember that cypress has a slightly different syntax for assertions, using the `cy.xyz()` commands)
+- the [Vue testing handbook](https://lmiller1990.github.io/vue-testing-handbook/vuex-in-components.html) (has some nice patterns, but not for cypress)
+
+Also note that we are using Vue2 (specifically Nuxt2) and that many docs now start assuming that you use Vue3 (and thus different store libraries, component APIs, test library version, etc). So sometimes examples may be written for Vue3 and not work for us on Vue2.
+
 ### pass a prop
 ```javascript
 cy.mount(myComponent, {  
