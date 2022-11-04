@@ -1,5 +1,5 @@
 ## Cypress Component test snippets
-pass a prop
+### pass a prop
 ```javascript
 cy.mount(myComponent, {  
     propsData: {
@@ -9,7 +9,7 @@ cy.mount(myComponent, {
 );
 ```
 
-pass a vuex Getter
+### pass a vuex Getter
 ```javascript
 cy.mount(myComponent, {  
     computed: {
@@ -20,7 +20,7 @@ cy.mount(myComponent, {
 );
 ```
 
-pass a vuex Getter that takes an argument
+### pass a vuex Getter that takes an argument
 ```javascript
 cy.mount(myComponent, {  
     computed: {
@@ -31,7 +31,7 @@ cy.mount(myComponent, {
 );
 ```
 
-pass a vuex state object
+### pass a vuex state object
 ```javascript
 cy.mount(myComponent, {  
     mocks: {
@@ -42,7 +42,7 @@ cy.mount(myComponent, {
 );
 ```
 
-listen to a vuex state mutation being committed
+### listen to a vuex state mutation being committed
 ```javascript
 const mockStore = {  
     commit: () => {  
@@ -62,7 +62,7 @@ cy.get("@commitSpy").should('have.been.calledOnce');
 You can chain assertions off of `should`, see [the docs](https://docs.cypress.io/guides/references/assertions#Sinon-Chai).
 
 
-Listen to a vuex state action being dispatched
+### Listen to a vuex state action being dispatched
 ```javascript
 const mockStore = {  
     dispatch: () => {  
@@ -81,7 +81,7 @@ cy.get("@commitSpy").should('have.been.calledOnce');
 ```
 
 
-Check that a specific payload was sent with the mutation / action
+### Check that a specific payload was sent with the mutation / action
 ```javascript
 const mockStore = {  
     commit: () => {  
