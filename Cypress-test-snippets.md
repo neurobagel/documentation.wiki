@@ -16,6 +16,23 @@ Also take a look at:
 
 Also note that we are using Vue2 (specifically Nuxt2) and that many docs now start assuming that you use Vue3 (and thus different store libraries, component APIs, test library version, etc). So sometimes examples may be written for Vue3 and not work for us on Vue2.
 
+### Pass info in
+When a component relies on information being passed to it by other parts of the app,
+then we need to 
+1. simulate ("mock") this information when the component is tested
+in isolation during a component test. 
+2. pass the simulated information to the component in a way that 
+looks as if it came from the expected source
+
+Components in Vue can receive information in a number of different ways:
+- as props
+- via provide / inject
+- from a global store
+- ...
+
+Below are examples for how you can mock each of these and pass them to the 
+component during a component test.
+
 ### pass a prop
 ```javascript
 cy.mount(myComponent, {  
