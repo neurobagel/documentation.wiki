@@ -155,7 +155,8 @@ cy.mount(ComponentName, {
 });
 
 cy.get("something").click(); // Or, do something to evoke the mutation
-cy.get("@commitSpy").should("have.been.calledWith", "myMutationName", {value: "My arbitrary payload object"});
+cy.get("@commitSpy").should("have.been.calledWith", "myMutationName", {
+    payloadField: "payLoadValue"});
 ```
 
 #### Listen for an emitted event
@@ -191,6 +192,6 @@ cy.get(`.<class-name>`).click();
 
 // Check to see if emit was called with the correct payload
 cy.get("@mySpy").should("have.been.calledWith", {
-    payloadKey: "payLoadValue"
+    payloadField: "payLoadValue"
 });
 ```
