@@ -178,7 +178,6 @@ cy.get("@mySpy").should("have.been.called");
 
 #### Check an emitted event's payload
 ```javascript
-
 const mySpy = cy.spy().as("mySpy");
 cy.mount(ComponentName, {
     listeners: {
@@ -193,4 +192,6 @@ cy.get(`.<class-name>`).click();
 cy.get("@mySpy").should("have.been.calledWith", {
     payloadField: "payLoadValue"
 });
+
+// Something to note is that `emitEventName` must maintain the type of case used by the component (i.e. kebab-case, or camel case)
 ```
