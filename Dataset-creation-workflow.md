@@ -11,8 +11,13 @@ You need:
 
 ### Demographics
 
-1. I load the `participants.tsv` in the app
-2. If a data dictionary exists (`participants.json`) I also load it for added context
+- I load the `participants.tsv` in the app
+- If a data dictionary exists (`participants.json`) I also load it for added contex
 
-SNOMED tags are a bit tricky to get. When I enter them as a text field, I type: `snomed:49049000` 
-and take the numerical code from the SNOMED from the [SNOMED browser](https://browser.ihtsdotools.org/?perspective=full&conceptId1=404684003&edition=MAIN/2022-10-31&release=&languages=en)
+#### Diagnosis
+
+- I open the SNOMED-CT terms browser: https://browser.ihtsdotools.org/?
+- I pick the international version [here](https://browser.ihtsdotools.org/?perspective=full&conceptId1=404684003&edition=MAIN/2022-10-31&release=&languages=en)
+- I look for the term I am annotating, and then filter for `"disorder"` in the filter tag.
+- When I find a matching term, I cope the unique, numerical SNOMED ID from the terms description (e.g. `SCTID: 404684003` -> `404684003`)
+- I enter this numerical value in the annotator in the following format: `"snomed:404684003"` and then move to the next term
