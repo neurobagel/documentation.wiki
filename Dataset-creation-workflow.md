@@ -24,3 +24,6 @@ You need:
 - When I find a matching term, I cope the unique, numerical SNOMED ID from the terms description (e.g. `SCTID: 404684003` -> `404684003`)
 - I enter this numerical value in the annotator in the following format: `"snomed:404684003"` and then move to the next term
 
+## Imaging
+
+To extract the imaging metadata from the BIDS dataset, I use the `bagelbids` tool.
