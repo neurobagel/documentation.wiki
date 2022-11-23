@@ -21,3 +21,4 @@ You need:
 - I look for the term I am annotating, and then filter for `"disorder"` in the filter tag.
 - When I find a matching term, I cope the unique, numerical SNOMED ID from the terms description (e.g. `SCTID: 404684003` -> `404684003`)
 - I enter this numerical value in the annotator in the following format: `"snomed:404684003"` and then move to the next term
+
