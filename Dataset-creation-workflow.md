@@ -14,6 +14,7 @@ You need:
 - I load the `participants.tsv` in the app
 - If a data dictionary exists (`participants.json`) I also load it for added contex
 - if I encounter diagnosis I look up the terms as described [here](#Diagnosis)
+- once I am done, I download a `.json` format version of the clean / harmonized table to my file system
 
 #### Diagnosis
 
