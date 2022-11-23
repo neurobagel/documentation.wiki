@@ -13,7 +13,7 @@ You need:
 
 - I load the `participants.tsv` in the app
 - If a data dictionary exists (`participants.json`) I also load it for added contex
-- if I encounter diagnosis I look up the terms [here](Diagnosis)
+- if I encounter diagnosis I look up the terms as described [here](#Diagnosis)
 
 #### Diagnosis
 
