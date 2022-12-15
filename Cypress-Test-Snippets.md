@@ -1,3 +1,85 @@
+## Cypress unit testing
+
+Aside from browser-based testing, cypress is also just a neat test runner for other JS testing libraries. 
+So we can use it to run unit tests. 
+This is useful for testing store methods like getters and mutations that don't have any UI elements.
+
+All of the information below is taken from this very cool blog post: https://dev.to/bahmutov/unit-testing-vuex-data-store-using-cypress-io-test-runner-3g4n
+The vuex testing docs are also good: https://vuex.vuejs.org/guide/testing.html and because cypress is just the test runner, we can use the syntax of the tests from there directly as well.
+
+### Unit test a store mutation
+
+If our mutation is called `increment` like so:
+
+```javascript
+export const mutations = {
+  increment(state) {
+    ...
+  },
+}
+```
+
+```javascript
+import { mutations } from '../../src/counter'
+
+describe('mutations', () => {
+  context('increment', () => {
+    const { increment } = mutations
+    it('INCREMENT', () => {
+      const state = { count: 0 }
+      increment(state)
+      // see https://on.cypress.io/assertions
+      // for "expect" examples
+      expect(state.count).to.equal(1)
+    })
+  })
+})
+```
+
+### Unit test a store getter
+
+If we have defined a store getter like so
+```javascript
+export const getters = {
+  myGetter (state, someArg ) {
+    return state.someVariable.filter(value => "someLogic")
+  }
+}
+```
+
+Then we can test the getter like so:
+
+```javascript
+import { getters } from './getters'
+
+describe('getters', () => {
+  it('filteredProducts', () => {
+    // mock state
+    const state = {
+      someVariable: [
+        { id: 1, title: 'Apple', category: 'fruit' },
+        { id: 2, title: 'Orange', category: 'fruit' },
+        { id: 3, title: 'Carrot', category: 'vegetable' }
+      ]
+    }
+    // mock getter
+    const filterCategory = 'fruit'
+
+    // get the result from the getter
+    const result = getters.filteredProducts(state, { filterCategory })
+
+    // assert the result
+    expect(result).to.deep.equal([
+      { id: 1, title: 'Apple', category: 'fruit' },
+      { id: 2, title: 'Orange', category: 'fruit' }
+    ])
+  })
+})
+
+```
+
+See also: https://vuex.vuejs.org/guide/testing.html#testing-getters
+
 ## Cypress Component test snippets
 
 Cypress mounts the component using the [vue-test-utils](https://v1.test-utils.vuejs.org/) library.
