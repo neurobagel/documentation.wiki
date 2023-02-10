@@ -278,3 +278,33 @@ cy.get("@mySpy").should("have.been.calledWith", {
 
 // Something to note is that 'emitEventName' must maintain the type of case used by the component (i.e. kebab-case, or camel case)
 ```
+
+#### Listen for a method call
+```javascript
+cy.spy(ComponentName.methods, 'methodName').as("mySpy");
+cy.mount(ComponentName);
+
+// Perform an interaction to evoke the method
+cy.get(`.<class-name>`).click();
+
+// Check to see if method was called
+cy.get("@mySpy").should("have.been.called");
+
+// Something to note is that 'methodName' must maintain the type of case used by the component (i.e. kebab-case, or camel case)
+```
+
+#### Check a method call's payload
+```javascript
+// Given methodName(value-1, value-2)
+
+cy.spy(ComponentName.methods, 'methodName').as("mySpy");
+cy.mount(ComponentName);
+
+// Perform an interaction to evoke the method
+cy.get(`.<class-name>`).click();
+
+// Check to see if method was called
+cy.get("@mySpy").should("have.been.called", "value-1", "value-2");
+
+// Something to note is that 'methodName' must maintain the type of case used by the component (i.e. kebab-case, or camel case)
+```
