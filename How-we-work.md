@@ -15,6 +15,10 @@ The board is organized from left to right:
   - If the fix fits thematically with the PR: address it in the PR and mention that you did in the PR description
   - If the fix does not fit with the PR: make a separate issue for it. If the issue is fixed very quickly (<30 minutes), open a new PR and  move the issue card into the "Community" column. Someone will get to it and review (if not, complain during standup).
 
+## Proposed changes to process
+Situation: I want to implement an organization-wide change that will improve the quality of code/process/developer life in general, e.g., create or update a specific issue template.
 
-## Daily Standup
+Steps: Mention it during standup (or in the `#Neurobagel` channel) before making a change so that any team members who have suggestions can reach out.
+
+## Daily standup
 Every day at 12 pm we meet and talk.
