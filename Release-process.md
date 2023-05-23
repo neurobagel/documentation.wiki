@@ -1,5 +1,32 @@
 # Neurobagel Release process
 
+For all tools, our goal is to have the `main` branch releasable at all times.
+That means:
+
+- all linters and static tools are passing
+- all tests are passing
+- all new features since last release have appropriate documentation (as part of PR)
+- the build is successful
+
+The goal is that we **could** release always,
+but we **choose** to release only when it makes sense.
+Related: the work to **do** an actual release should be minimal,
+and only involve the actual release process:
+
+- changelog editing
+- version increment picking
+- celebrating :tada:
+
+It should not include any fixes, changes, or the writing of new documentation.
+
+
+## How to release
+
+At any given moment, the `main` branch is in a releasable state (see above).
+To actually make a release, we use the normal [GitHub release workflow](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository?tool=webui)
+
+
+
 All the tools that are meant to be deployed by a user need to be versioned.
 Right now the only exception is the [annotation tool](https://github.com/neurobagel/annotation_tool)
 which is a static app that is only deployed once for everyone to use like a service.
