@@ -19,54 +19,31 @@ and only involve the actual release process:
 
 It should not include any fixes, changes, or the writing of new documentation.
 
-
 ## How to release
 
 At any given moment, the `main` branch is in a releasable state (see above).
-To actually make a release, we use the normal [GitHub release workflow](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository?tool=webui)
+To actually make a release, we use the normal [GitHub release workflow](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository?tool=webui).
+Specifically:
 
+1. Click the "new Release" button
+2. Add a new "tag"
+    - the tag has to follow semantic versioning: https://semver.org/ (see below)
+    - check out the changelog (see below) to decide whether to make a patch, minor, or major version increase
+3. Add a title. The title has to match the "tag"
+    - i.e. for a new release called `"v0.2.4"` the Release title would also be `"v0.2.4"`
+4. Use the "generate release notes" button to add the `git log` since the last release
+    - This also adds a section about new contributors!
+5. Edit the changelog
+    - for minor and major versions (optional for not patches) add a short description of the release on top of the changelog
+    - e.g. "This release introduces new functionality for EEG data" or "This release introduces a breaking change in the XYZ workflow ..."
+    - sort the changelog by type of change (i.e. a section with all of the `[FIX]` changes, one for all the `[FEAT]`, and so on)
+    - remove irrelevant changes (e.g. dependabot version bumps?)
+6. Store the release as a draft
+7. Discuss the ready-to-go release during standup
+    - gives folks a chance to take a last look
+    - possibility for feedback on the release notes
+8. Release if no objections :tada: 
 
-
-All the tools that are meant to be deployed by a user need to be versioned.
-Right now the only exception is the [annotation tool](https://github.com/neurobagel/annotation_tool)
-which is a static app that is only deployed once for everyone to use like a service.
-
-To give all other tools a version, we will have to create releases.
-Because we have only one main branch in each repository,
-we expect the tool to be in a deployable state after every merged pull request.
-
-We will test that the tool is deployable by:
-
-1. Including the build process in the CI run (i.e. building the Docker image)
-   1. if this fails: -> build needs fixing
-2. Running our tests inside of the Docker image
-   1. This will likely mean that we will have to include dev dependencies like the test runner in the production image
-   2. If this fails -> code needs fixing
-
-This will happen in every Pull Request and be part of the review. 
-
-On a successful merge:
-
-- the built Docker image for the tool gets tagged as `<Image>:unstable` and pushed to Dockerhub
-  - that means `:unstable` on Dockerhub will always be in line with the HEAD of `main` on Github
-  - however: we will not **deploy** `:unstable` to our running instances
-  - the idea of `:unstable` is that it should be easy to try out the current version of the tool as it would run in production and to ensure that we could deploy it
-- some automatic tooling (TBD) amends a running changelog with the current PR. the idea of this changelog is that
-  - it gives us a quick sense of what changes have been made since last release
-  - it serves as an easy starting point for a release changelog 
-
-Every couple of merges, we make a manual decision to release. The goal is to have a relatively regular release rhythm, with a bias towards frequent and smaller releases.
-[We will use semver](https://semver.org/) for versioning our releases.
-
-To do a release we will do:
-- review the changelog and decide whether the release is a patch, minor, or major increment (see https://semver.org/)
-- edit the auto-generated changelog template for the release
-- begin the (semi-) automatic process of releasing (e.g. a PR from main, TBD) so that
-  - the current main HEAD gets a release tag
-  - the Docker image built from main HEAD gets tagged as both:
-    - the new release semver, e.g. `<Image>:v0.1.2` AND also `<Image>:latest` - so that `:latest` is always the latest stable release (c.f. `:unstable`)
-  - the old `:latest` gets tagged as `:oldstable`
-- After this process is completed, deploy the new released version to our running instance (manually or automatically)
-
+## What happens next
 
 If we encounter a bug or notice things failing somewhere through this process, fixing this bug becomes the top priority for everyone. The fix for the bug becomes the next release and then gets deployed. While the fix is being worked on we will deploy `:oldstable`.
