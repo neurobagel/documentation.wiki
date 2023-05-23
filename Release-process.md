@@ -8,6 +8,14 @@ That means:
 - all new features since last release have appropriate documentation (as part of PR)
 - the build is successful
 
+**Note**: For features that take a lot of work to implement,
+having `main` always be releaseable requires an extra step.
+For example a feature to "make this experiment reproducible"
+might take several PRs to implement. 
+To still have `main` be in a releaseable state,
+we will have to hide the in-progress feature behind 
+a [feature flag](https://www.atlassian.com/continuous-delivery/principles/feature-flags).
+
 The goal is that we **could** release always,
 but we **choose** to release only when it makes sense.
 Related: the work to **do** an actual release should be minimal,
@@ -58,4 +66,13 @@ a new GH workflow will start to:
 5. (where applicable) -> push the new version to production
     - this may be a manual process
 
-If we encounter a bug or notice things failing somewhere through this process, fixing this bug becomes the top priority for everyone. The fix for the bug becomes the next release and then gets deployed. While the fix is being worked on we will deploy `:oldstable`.
+If we encounter a bug or notice things failing somewhestablre through this process, fixing this bug becomes the top priority for everyone. The fix for the bug becomes the next release and then gets deployed. While the fix is being worked on we will deploy `:oldstable`.
+
+## When to release
+
+We will decide when to make a release as a team.
+The goal for releases is:
+
+- release often. A release should not be a major thing that we only do every couple of months. 
+- release regularly. As much as we can, the releases should be at regular intervals. This may mean that different tools have different release intervals.
+- release when it makes sense. The idea is that we only push released versions to our deployments. So not every merged PR will get deployed. But we will want to deploy and thus release whenever we fix an important bug or a new feature.
