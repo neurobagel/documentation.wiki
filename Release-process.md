@@ -44,6 +44,18 @@ Specifically:
     - possibility for feedback on the release notes
 8. Release if no objections :tada: 
 
-## What happens next
+## What happens next [TODO]
+
+Once you have made a new release, 
+a new GH workflow will start to:
+
+1. Build a new Docker image from the tagged commit
+2. Ensure that the build and test succeed (if not -> :stop_sign: -> :scream: -> :hammer_and_wrench:)
+3. Tag the new Docker image with two tags:
+    - `latest` to show that it is the latest released version
+    - `<version>` to show that it is the specified version
+4. Push the Docker image to docker hub
+5. (where applicable) -> push the new version to production
+    - this may be a manual process
 
 If we encounter a bug or notice things failing somewhere through this process, fixing this bug becomes the top priority for everyone. The fix for the bug becomes the next release and then gets deployed. While the fix is being worked on we will deploy `:oldstable`.
