@@ -42,7 +42,7 @@ Specifically:
 4. Use the "generate release notes" button to add the `git log` since the last release
     - This also adds a section about new contributors!
 5. Edit the changelog
-    - for minor and major versions (optional for not patches) add a short description of the release on top of the changelog
+    - for minor and major versions (optional for patches) add a short description of the release on top of the changelog
     - e.g. "This release introduces new functionality for EEG data" or "This release introduces a breaking change in the XYZ workflow ..."
     - sort the changelog by type of change (i.e. a section with all of the `[FIX]` changes, one for all the `[FEAT]`, and so on)
     - remove irrelevant changes (e.g. dependabot version bumps?)
