@@ -1,12 +1,22 @@
 Smart things we know about tools
 
 ## [Vue.js devtools](https://devtools.vuejs.org/)
-A niche browser extension for Vue development. It offers access to Vue components, timeline, routes, and Vuex.
+A niche browser extension for Vue development. It offers access to Vue components, timelines, routes, and Vuex.
 
 ## Dependabot
 
+The dependabot config file is stored in the `.github` directory e.g., [query tool's dependabot.yml](https://github.com/neurobagel/query-tool/blob/main/.github/dependabot.yml).
+
 ### Ignore
-See [GitHub documentation](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#ignore).
+
+To prevent a specific version bump, add the `ignore` directive to the dependabot.yml file. 
+This [snippet](https://github.com/neurobagel/query-tool/blob/main/.github/dependabot.yml#L19-L23) from query tool's dependabot config file instructs dependabot to ignore `nuxt` and `vue` major version updates.
+
+In case of a version update that causes major issues in the project i.e., breaks things, reset the version and add the dependency to be ignored. See [this PR](https://github.com/neurobagel/query-tool/pull/82) of the query tool for a demonstration.
+
+
+
+See [GitHub documentation](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#ignore) for more information.
 
 
 ## Markdown
