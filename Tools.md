@@ -10,7 +10,7 @@ The dependabot config file is stored in the `.github` directory e.g., [query too
 ### Ignore
 
 To prevent a specific version bump, add the `ignore` directive to the dependabot.yml file. 
-This [snippet](https://github.com/neurobagel/query-tool/blob/main/.github/dependabot.yml#L19-L23) from query tool's dependabot config file instructs dependabot to ignore `nuxt` and `vue` major version updates.
+This [snippet](https://github.com/neurobagel/query-tool/blob/d659250626be9a1ae495c6c39061c388d6438442/.github/dependabot.yml#L19-L23) from query tool's dependabot config file instructs dependabot to ignore `nuxt` and `vue` major version updates.
 
 In case of a version update that causes major issues in the project i.e., breaks things, reset the version and add the dependency to be ignored. See [this PR](https://github.com/neurobagel/query-tool/pull/82) of the query tool for a demonstration.
 
