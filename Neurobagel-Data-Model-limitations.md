@@ -50,6 +50,9 @@ annotation accuracy.
 E.g.: I can't really expect cognitive atlas to have a purely clinical test battery like the MS EDSS scores.
 Diagnosis is too narrow because we can differentiate "Diagnosis" from "Finding" or "Observation". 
 An example is "Smoker" vs "Cancer". The former is an observation, the latter a diagnosis.
+**Importantly**: SNOMED has categories for observation **and** disorders.
+So we cannot deduce from a term being in the SNOMED namespace that is a diagnosis.
+(e.g. "Smoker" exists in snomed - snomed:77176002)
 
 ## Assessment tool availability is too strict
 
