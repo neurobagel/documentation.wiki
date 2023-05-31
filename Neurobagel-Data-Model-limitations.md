@@ -36,7 +36,29 @@ But in my data dictionary, I need to map this value to something.
 The only option I currently have is to declare it as 
 "missing value" - which is probably not a good option.
 
+The alternative would be to "force" annotators
+to pick the "next closest" term from SNOMED-CT,
+but this comes with the cost of reducing 
+annotation accuracy.
+
 ## Lack of model variables to say things about:
 
 - relations. For example, I cannot model that my participant has a sibling with a diagnosis of "Schizophrenia"
 - medication status. E.g. cannot say: "my participant received Drug XYZ"
+- assessments that aren't tied to a specific tool. e.g. "Body Mass Index" is not a tool in the same way that "blood pressure" is not a tool. But still relevant info
+
+## Assessment tool availability is too strict
+
+Right now we think of assessment tools as something
+a participant either has (successfully completed) 
+or doesn't have (either completely lacking or incomplete).
+
+The way we implement it is that an assessment tool
+is counted as "available" for a participant if:
+
+- there is one or multiple columns that are `partOf` the assessment tool
+- the row for the participant in question does not have `any` missing values
+
+Or in other words: all columns that are `partOf` the tool, 
+must not have missing values for the tool to be counted
+as available.
