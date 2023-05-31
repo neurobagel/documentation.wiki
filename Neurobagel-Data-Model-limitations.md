@@ -46,6 +46,10 @@ annotation accuracy.
 - relations. For example, I cannot model that my participant has a sibling with a diagnosis of "Schizophrenia"
 - medication status. E.g. cannot say: "my participant received Drug XYZ"
 - assessments that aren't tied to a specific tool. e.g. "Body Mass Index" is not a tool in the same way that "blood pressure" is not a tool. But still relevant info
+- "assessments" and "diagnosis" are probably too narrow. 
+E.g.: I can't really expect cognitive atlas to have a purely clinical test battery like the MS EDSS scores.
+Diagnosis is too narrow because we can differentiate "Diagnosis" from "Finding" or "Observation". 
+An example is "Smoker" vs "Cancer". The former is an observation, the latter a diagnosis.
 
 ## Assessment tool availability is too strict
 
