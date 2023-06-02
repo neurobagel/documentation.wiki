@@ -9,10 +9,10 @@ That means:
 - the build is successful
 
 **Note**: For features that take a lot of work to implement,
-having `main` always be releaseable requires an extra step.
+having `main` always be releasable requires an extra step.
 For example a feature to "make this experiment reproducible"
 might take several PRs to implement. 
-To still have `main` be in a releaseable state,
+To still have `main` be in a releasable state,
 we will have to hide the in-progress feature behind 
 a [feature flag](https://www.atlassian.com/continuous-delivery/principles/feature-flags).
 
