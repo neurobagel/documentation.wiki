@@ -73,6 +73,6 @@ If we encounter a bug or notice things failing somewhere during this process, fi
 We will decide when to make a release as a team.
 The goal for releases is:
 
-- release often. A release should not be a major thing that we only do every couple of months. 
-- release regularly. As much as we can, the releases should be at regular intervals. This may mean that different tools have different release intervals.
-- release when it makes sense. The idea is that we only push released versions to our deployments. So not every merged PR will get deployed. But we will want to deploy and thus release whenever we fix an important bug or a new feature.
+- **Release often** - A release should not be a major thing that we only do every couple of months. 
+- **Release regularly** - As much as we can, the releases should be at regular intervals. This may mean that different tools have different release intervals.
+- **Release when it makes sense** - The idea is that we only push released versions to our deployments. So not every merged PR will get deployed. But we will want to deploy and thus release whenever we fix an important bug or a new feature.
