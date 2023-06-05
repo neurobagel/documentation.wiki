@@ -35,6 +35,8 @@ module.exports = defineConfig({
                 exampleTask(argument) {
                     return ( nodelib.functionName(argument) ) ? nodelib.anoterFunction(argument) : null;
                 },
+                
+                // More task definitions (and other external function definitions) here...
             });
         },
     },
