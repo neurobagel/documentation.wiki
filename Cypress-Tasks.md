@@ -43,7 +43,7 @@ module.exports = defineConfig({
 This task can then be used in Cypress testing as follows:
 
 ```
-cy.task("readFileMaybe", "myFilenameThatMightExist").then(textOrNull => {
+cy.task("exampleTask", "argumentValue").then(taskReturnValue => {
 
-    // Perform more Cypress testing calls here once the file read attempt has been made
+    // Perform more Cypress testing calls here once the task has been performed and its result returned
 }```
