@@ -66,7 +66,7 @@ a new GH workflow will start to:
 5. (where applicable) -> push the new version to production
     - this may be a manual process
 
-If we encounter a bug or notice things failing somewhestablre through this process, fixing this bug becomes the top priority for everyone. The fix for the bug becomes the next release and then gets deployed. While the fix is being worked on we will deploy `:oldstable`.
+If we encounter a bug or notice things failing somewhere during this process, fixing this bug becomes the top priority for everyone. The fix for the bug becomes the next release and then gets deployed. While the fix is being worked on we will deploy `:oldstable`.
 
 ## When to release
 
