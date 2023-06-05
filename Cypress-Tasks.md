@@ -20,7 +20,7 @@ It gives a number of example scenarios where this might be useful including
 
 Typical setup of a Cypress task occurs in the `cypress.config.js` that sits at the root of the app folder. In the `defineConfig` section under the key for `e2e` testing there is a `setupNodeEvents` function inside of which is a call to the Cypress on function `on` function. (See below.) Inside the second parameter of `on` is where it possible define different tasks you would like to call upon during testing.
 
-`module.exports = defineConfig({
+```module.exports = defineConfig({
   // setupNodeEvents can be defined in either
   // the e2e or component configuration
   e2e: {
@@ -36,10 +36,11 @@ Typical setup of a Cypress task occurs in the `cypress.config.js` that sits at t
       })
     },
   },
-})`
+})```
 
 This task can then be used in Cypress testing as follows:
 
-`cy.task("readFileMaybe", "myFilenameThatMightExist").then(textOrNull => {
+```cy.task("readFileMaybe", "myFilenameThatMightExist").then(textOrNull => {
+
     // Perform more Cypress testing calls here once the file read attempt has been made
-}`
+}```
