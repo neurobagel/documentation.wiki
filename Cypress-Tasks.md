@@ -7,7 +7,7 @@ We can call upon the Cypress function `cy.task` when wanting to execute NodeJS c
 
 ## Examples
 
-It gives a number of example scenarios where this might be useful including
+Cypress gives a number of example scenarios where this might be useful including
 
 - Returning the number of files in a folder
 - Seeding a test database
