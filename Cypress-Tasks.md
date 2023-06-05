@@ -46,4 +46,4 @@ This task can then be used in Cypress testing as follows:
 cy.task("exampleTask", "argumentValue").then(taskReturnValue => {
 
     // Perform more Cypress testing calls here once the task has been performed and its result returned
-}```
+});```
