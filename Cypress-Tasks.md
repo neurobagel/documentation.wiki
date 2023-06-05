@@ -18,7 +18,7 @@ It gives a number of example scenarios where this might be useful including
 
 ## Setup and Use
 
-Typical setup of a Cypress task occurs in the `cypress.config.js` that sits at the root of the app folder. In the `defineConfig` section under the key for `e2e` or `component` testing there is a `setupNodeEvents` function inside of which is a call to the Cypress on function `on` function. (See below.) Inside the second parameter of `on` is where it possible define different tasks you would like to call upon during testing.
+Typical setup of a Cypress task occurs in the `cypress.config.js` that sits at the root of the app folder. In the `defineConfig` section under the key for `e2e` or `component` testing there is a `setupNodeEvents` function inside of which is a call to the Cypress `on` function. (See below.) Inside the second parameter of `on` is where it possible define different tasks you would like to call upon during testing.
 
 ```
 const nodelib = require("nodelib");
