@@ -9,11 +9,47 @@ The board is organized from left to right:
 - Backlog: An ordered list of issues that we have committed to addressing next. Issues are ranked from top to bottom in order of their importance to our aims as a team / project.
 - Specify: Whenever someone is free, we take the top issue from the Backlog and pull it into "Specify". Here we check that the issue specification is clear and complete. Here we also split up bigger issues into smaller sub-issues to make sure that all issues on the board have a similar size
 
-### Special cases
+### FAQ: How should I ...
 
-- While working on a PR, I notice another problem. The fix is super quick:
-  - If the fix fits thematically with the PR: address it in the PR and mention that you did in the PR description
-  - If the fix does not fit with the PR: make a separate issue for it. If the issue is fixed very quickly (<30 minutes), open a new PR and  move the issue card into the "Community" column. Someone will get to it and review (if not, complain during standup).
+**While working on an issue, I found a bug. where should it go**?
+
+- create an issue for the bug in the correct repository
+- apply the bug label and decide what severity the bug should have and apply the severity label
+- is the bug severe (e.g. does it not have an easy workaround or is not just a nuisance)
+    - yes, it is a severe bug
+        - add the bug to the project 
+        - **does the bug block your currently worked on feature**?
+            - yes, I'm blocked by this bug
+                - move your feature issue into "track" and reference the bug issue
+                - replace your feature issue with the bug and begin addressing the bug (or get help if needed)
+            - no, I am not blocked by this bug
+                - set the status of the bug to "backlog"
+                - discuss it during the next standup and advocate for where you think it should be in the priority list
+    - no, it is not a severe bug
+        - do not add the bug to the project
+        - we will periodically revisit these bugs via automation
+
+**I just had an idea for something that might be useful later**
+
+Thoughts that are not part of the current focus 
+and still need some further thinking to clarify
+can still be useful. 
+
+- make an issue in the appropriate repo
+- make a detailed description so that someone with no context in 6 months still understands what you have in mind
+    - if you can't (be bothered to) write a detailed enough description, then your idea isn't important enough for an issue
+- apply the "feature idea" (or similar) label to it
+- do not add it to the project
+
+**I just had and idea, and it is related to the current focus**
+
+If your idea is related to what is currently our main focus
+or roadmap issue, then we need to discuss the idea quickly.
+
+- create an issue in the correct repository
+- add the issue to the project and set the status to "backlog"
+- advocate for your issue during standup and for where you think it should go in the priority ranking
+- be ready to have the team disagree with you and demote the issue to a simple feature idea
 
 ## Proposed changes to process
 Situation: I want to implement an organization-wide change that will improve the quality of code/process/developer life in general, e.g., create or update a specific issue template.
