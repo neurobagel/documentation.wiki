@@ -20,8 +20,8 @@ The board is organized from left to right:
         - add the bug to the project 
         - **does the bug block your currently worked on feature**?
             - yes, I'm blocked by this bug
-                - move your feature issue into "track" and reference the bug issue
-                - replace your feature issue with the bug and begin addressing the bug (or get help if needed)
+                - move your issue into "track" and reference the bug issue
+                - replace your issue with the bug and begin addressing the bug (or get help if needed)
             - no, I am not blocked by this bug
                 - set the status of the bug to "backlog"
                 - discuss it during the next standup and advocate for where you think it should be in the priority list
