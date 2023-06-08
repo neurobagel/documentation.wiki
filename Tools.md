@@ -3,6 +3,12 @@ Smart things we know about tools
 ## [Vue.js devtools](https://devtools.vuejs.org/)
 A niche browser extension for Vue development. It offers access to Vue components, timelines, routes, and Vuex.
 
+## JSON
+
+Web based json-schema validator that can create custom URLs to point to specific examples.
+Great for issues:
+https://www.jsonschemavalidator.net/
+
 ## Dependabot
 
 The dependabot config file is stored in the `.github` directory e.g., [query tool's dependabot.yml](https://github.com/neurobagel/query-tool/blob/main/.github/dependabot.yml).
