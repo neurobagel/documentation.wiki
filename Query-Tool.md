@@ -5,15 +5,15 @@ Running version: https://query.neurobagel.org/
 ## Example data
 The query tool has two files that a user can download:
 
-1. A .csv with the datasets the user has found in their query and selected
-2. A .csv with all of the subjects in the selected datasets that also match the query
+1. A .tsv with the datasets the user has found in their query and selected
+2. A .tsv with all of the subjects in the selected datasets that also match the query
 
-Example of the dataset .csv:
+Example of the dataset.tsv:
 
-| PortalURI                             | DatasetFilePath                                 | DatasetName      | NumMatchingSubjects | AvailableImageModalities
-| :------------------------------------ | :---------------------------------------------- | :--------------- | :------------------ | ---------------
-| https://openneuro.org/datasets/ds0001 | https://github.com/OpenNeuroDatasets/ds0001.git | My First Dataset | 142                 | [T1, T2, DWI]
-| https://openneuro.org/datasets/ds0002 | https://github.com/OpenNeuroDatasets/ds0002.git | Great Dataset    | 2                   | [T1, Flow]
+| DatasetID         | DatasetName       | PortalURI                             | NumMatchingSubjects | AvailableImageModalities
+| :--------------- | :---------------  | :------------------------------------ | :------------------ | ---------------
+| My First Dataset | My First Dataset  | https://openneuro.org/datasets/ds0001 | 142                 | [T1, T2, DWI]
+| Great Dataset    | Great Dataset     | https://openneuro.org/datasets/ds0002 | 2                   | [T1, Flow]
 
 
 - `PortalURI`: optional - link to website about dataset
@@ -22,7 +22,7 @@ Example of the dataset .csv:
 - `NumMatchingSubjects`: required - number of subjects matching query inside this dataset
 - `AvailableImageModalites`: aggregate variable - list of unique available imaging modalities for the dataset
 
-Example of a subject .csv:
+Example of a subject .tsv:
 
 
 | DatasetFilePath                                 | SubjectID | Age | Sex    | Diagnosis | SessionID | SessionPath | NumSessions | Modality      |
