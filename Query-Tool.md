@@ -36,7 +36,8 @@ Example of a subject .tsv:
 - `SubjectID`: required - human readable name / label for the subject
 - `Age`: optional - if available: the age as float (according to Neurobagel). Otherwise `""` empty string
 - `Sex`: optional - if available: the sex as string (according to Neurobagel). Otherwise `""` empty string
-- `Diagnosis`: optional  - if available: the Diagnosis as string (according to Neurobagel). Otherwise `""` empty string
+- `Diagnosis`: optional  - if available: array of string values that represent diagnoses for a session (according to Neurobagel).
+- `Assessment` : optional - if available: array of string values that represent assessments for a session.
 - `SessionID`: required (?) - the human readable name of the session
 - `SessionPath`: required - the file system path or datalad id of the session directory and the files in it
 - `NumSessions`: aggregate variable - int number of total available sessions for a subject
