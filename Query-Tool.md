@@ -16,7 +16,7 @@ Example of the dataset.tsv:
 | http://neurobagel.org/vocab/002 | Great Dataset  | https://openneuro.org/datasets/ds0002 | 2                   | [T1, Flow]
 
 - `DatasetID`: required - dataset uuid
-- `DatasetName`: optional - human readable name of the dataset
+- `DatasetName`: required - human readable name of the dataset
 - `PortalURI`: optional - link to website about dataset
 - `NumMatchingSubjects`: required - number of subjects matching query inside this dataset
 - `AvailableImageModalites`: aggregate variable - list of unique available imaging modalities for the dataset
@@ -33,7 +33,7 @@ Example of a subject .tsv:
 | http://neurobagel.org/vocab/002 | Great Dataset   | sub-01    | 20  | Male   | CTL       | ses-01    | /data/BIDS/ds0002/sub-01/ses-01/ | 2 | [T1]          |
 
 - `DatasetID`: required - dataset uuid, not persistent across different graphs
-- `DatasetName`: optional - human readable name of the dataset
+- `DatasetName`: required - human readable name of the dataset
 - `SubjectID`: required - human readable name / label for the subject
 - `Age`: optional - if available: the age as float (according to Neurobagel). Otherwise `""` empty string
 - `Sex`: optional - if available: the sex as string (according to Neurobagel). Otherwise `""` empty string
