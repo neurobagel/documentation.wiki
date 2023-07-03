@@ -38,6 +38,22 @@ In case of a version update that causes major issues in the project i.e., breaks
 
 See [GitHub documentation](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file#ignore) for more information.
 
+## Netlify
+
+We use netlify to do [deployment previews](https://docs.netlify.com/site-deploys/deploy-previews/) 
+during Pull Requests. 
+That means that when a PR is opened, 
+Netlify deploys the suggested changes to a temporary URL 
+and pastes a link into the PR,
+so that we can look at the changes as they would look in production.
+
+To enable netlify for a new Repo, 
+just connect a Netlify account to Github and have it watch the repo.
+For the js tools, you have to provide the build argument `npm run generate`.
+See here for [documentation](https://www.netlify.com/blog/2016/09/29/a-step-by-step-guide-deploying-on-netlify/)
+
+Note that the current deployments are configured under @surchs' netlify account.
+
 
 ## Markdown
 
