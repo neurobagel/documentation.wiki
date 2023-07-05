@@ -308,3 +308,19 @@ cy.get("@mySpy").should("have.been.called", "value-1", "value-2");
 
 // Something to note is that 'methodName' must maintain the type of case used by the component (i.e. kebab-case, or camel case)
 ```
+
+#### Provide different responses based on a condition when intercepting requests
+The following snippet is from `Checkbox.cy.js` in the query tool. When the `submitQuery` button is clicked for the first time the condition `isFirstClick` is set to false and `response` is replied by `cy.intercept` and thereafter every click of the `submitQuery` button will result in `response2` being replied.
+
+```JavaScript
+let isFirstClick = true;
+
+cy.intercept('GET', 'query/*', (req) => {
+  if (isFirstClick) {
+    isFirstClick = false;
+    req.reply(response);
+  } else {
+    req.reply(response2);
+  }
+});
+```
