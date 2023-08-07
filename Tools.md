@@ -60,3 +60,7 @@ Note that the current deployments are configured under @surchs' netlify account.
 Pandas can export a dataframe as a markdown table. 
 This can be useful to generate markdown table examples on GH from actual files.
 See: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_markdown.html
+
+## NPM
+
+`npm install` doesn't update the `node_modules` directory by default. It installs the dependencies listed in the `package.json` file into the `node_modules` directory. If the dependencies are already installed, `npm install` will not update them unless you specify the --force flag.
