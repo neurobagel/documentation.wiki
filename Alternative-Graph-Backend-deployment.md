@@ -20,6 +20,7 @@ but change the following variables in the `.env` file from
 NB_GRAPH_IMG=ontotext/graphdb:10.3.1
 NB_GRAPH_ROOT_CONT=/opt/graphdb/home
 NB_GRAPH_PORT=7200
+NB_GRAPH_PORT_HOST=7200
 NB_GRAPH_DB=my_db
 ```
 
@@ -34,6 +35,40 @@ Refer to [the API readme](https://github.com/neurobagel/api/blob/main/README.md)
 When the API, graph, and query tool have been started
 and are running for the first time, you will have to
 do some first-run configuration.
+
+### Setup security and users
+
+Also refer to https://graphdb.ontotext.com/documentation/10.0/devhub/rest-api/curl-commands.html#security-management
+
+First, change the password for the admin user that has been automatically
+created by graphDB:
+
+```
+curl -X PATCH --header 'Content-Type: application/json' http://localhost:7200/rest/security/users/admin -d '
+{"password": "NewAdminPassword"}
+```
+make sure to replace `"NewAdminPassword"` with your own, secure password.
+
+Next, enable graphDB security to only allow authenticated users access:
+```
+curl -X POST --header 'Content-Type: application/json' -d true http://localhost:7200/rest/security
+```
+
+and confirm that this was successful:
+```
+➜ curl -X POST http://localhost:7200/rest/security                                                  
+Unauthorized (HTTP status 401)
+```
+
+Now we can create a user for the API:
+
+```
+curl -X POST --header 'Content-Type: application/json' -u "admin:newpassword" -d '
+{
+  "username": "DBUSER",
+  "password": "DBPASSWORD"
+}' http://localhost:7200/rest/security/users/DBUSER
+```
 
 ### Create a graph database
 
@@ -105,8 +140,21 @@ it as `data-config.ttl` locally:
 Then you can create a new graph db with the following command:
 
 ```bash
-curl -X PUT http://localhost:7200/repositories/my_db --data-binary "@data-config.ttl" -H "Content-Type: application/x-turtle"
+curl -X PUT -u "admin:newpassword" http://localhost:7200/repositories/my_db --data-binary "@data-config.ttl" -H "Content-Type: application/x-turtle"
 ```
+
+and add give our user access permission to the new resource:
+
+```
+curl -X PUT --header 'Content-Type: application/json' -d '
+{"grantedAuthorities": ["WRITE_REPO_my_db","READ_REPO_my_db"]}'  http://localhost:7200/rest/security/users/DBUSER -u "admin:newpassword"
+```
+
+- `"WRITE_REPO_my_db"`: Write permission.
+- `"READ_REPO_my_db"`: Read permission
+
+**Note**: make sure you replace `my_db` with the name of the graph db you 
+have just created. 
 
 ### Upload test data to the graph
 
