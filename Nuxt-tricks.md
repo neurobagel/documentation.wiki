@@ -36,3 +36,6 @@ export default {
   }
 }
 ```
+
+## Routing
+Routing in Nuxt is done by wrapping `vue-router` (see [docs](https://v2.nuxt.com/docs/get-started/routing/)). In Annotation tool in particular routing is done using the `to` prop of `b-nav-item` in `tool-navbar` component and `b-button` in `next-page` component.
