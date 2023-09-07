@@ -158,14 +158,22 @@ have just created.
 
 ### Upload test data to the graph
 
-Once the graph database has been created,
-you can add data to it using your new user credentials with the following command:
+To test that the above setup steps worked correctly, we can add some example graph-ready data (JSONLD files) to the new graph db from the [neurobagel/neurobagel_examples](https://github.com/neurobagel/neurobagel_examples) repository. 
 
+First, clone `neurobagel/neurobagel_examples`:
 ```bash
-curl -u "DBUSER:DBPASSWORD" -i -X POST http://localhost:7200/repositories/<graph-name>/rdf-graphs/default -H "Content-Type: application/ld+json" \
-  --data-binary "@./ds001618.jsonld"
+git clone https://github.com/neurobagel/neurobagel_examples.git
 ```
 
-Make sure to replace `<graph-name>` with the name of
-the graph database you have created in the previous step
-(e.g. `my_db`).
+The `neurobagel/api` repo comes with a helper script [add_data_to_graph.sh](https://github.com/neurobagel/api/blob/main/add_data_to_graph.sh) to automatically upload all JSONLD files in a directory to a user-specified graph database, with the option to clear the existing data in the database first (`--clear-data`). 
+
+To view all the command line arguments for `add_data_to_graph.sh`:
+```bash
+./add_data_to_graph.sh --help
+```
+
+We will upload to the graph db we created above the data in the directory `neurobagel_examples/data-upload/pheno-bids-output`. To do this, run the script as follows:
+
+```bash
+./add_data_to_graph.sh PATH/TO/neurobagel_examples/data-upload/pheno-bids-output localhost:7200 repositories/my_db/statements DBUSER DBPASSWORD 
+```
