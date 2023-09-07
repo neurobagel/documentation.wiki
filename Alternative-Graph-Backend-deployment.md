@@ -9,7 +9,7 @@ In the meantime, here are instructions for deploying
 [graphDB](https://graphdb.ontotext.com/) as our graph
 backend instead of Stardog.
 
-## Changes to config files
+## Configure the environment variables
 
 Follow the [Launch the API](https://neurobagel.org/infrastructure/#launch-the-api-and-graph-stack)
 section of our public docs, 
@@ -21,7 +21,7 @@ NB_GRAPH_IMG=ontotext/graphdb:10.3.1
 NB_GRAPH_ROOT_CONT=/opt/graphdb/home
 NB_GRAPH_PORT=7200
 NB_GRAPH_PORT_HOST=7200
-NB_GRAPH_DB=my_db
+NB_GRAPH_DB=repositories/my_db  # NOTE: for graphDB, this value should always take the the format of: repositories/<your_database_name>
 ```
 
 Make a copy of [the default `docker-compose.yml`](https://github.com/neurobagel/api/blob/main/docker-compose.yml) file in the same directory 
@@ -45,7 +45,7 @@ created by graphDB:
 
 ```
 curl -X PATCH --header 'Content-Type: application/json' http://localhost:7200/rest/security/users/admin -d '
-{"password": "NewAdminPassword"}
+{"password": "NewAdminPassword"}'
 ```
 make sure to replace `"NewAdminPassword"` with your own, secure password.
 
@@ -137,7 +137,7 @@ it as `data-config.ttl` locally:
     ].
 ```
 
-Then you can create a new graph db with the following command:
+Then you can create a new graph db with the following command (replace "my_db" as needed):
 
 ```bash
 curl -X PUT -u "admin:newpassword" http://localhost:7200/repositories/my_db --data-binary "@data-config.ttl" -H "Content-Type: application/x-turtle"
@@ -150,8 +150,8 @@ curl -X PUT --header 'Content-Type: application/json' -d '
 {"grantedAuthorities": ["WRITE_REPO_my_db","READ_REPO_my_db"]}'  http://localhost:7200/rest/security/users/DBUSER -u "admin:newpassword"
 ```
 
-- `"WRITE_REPO_my_db"`: Write permission.
-- `"READ_REPO_my_db"`: Read permission
+- `"WRITE_REPO_my_db"`: Grants write permission.
+- `"READ_REPO_my_db"`: Grants read permission.
 
 **Note**: make sure you replace `my_db` with the name of the graph db you 
 have just created. 
@@ -159,10 +159,11 @@ have just created.
 ### Upload test data to the graph
 
 Once the graph database has been created,
-you can add data to it with the following command:
+you can add data to it using your new user credentials with the following command:
 
 ```bash
-curl -i -X POST http://localhost:7200/repositories/<graph-name>/rdf-graphs/default -H "Content-Type: application/ld+json" --data-binary "@./ds001618.jsonld
+curl -u "DBUSER:DBPASSWORD" -i -X POST http://localhost:7200/repositories/<graph-name>/rdf-graphs/default -H "Content-Type: application/ld+json" \
+  --data-binary "@./ds001618.jsonld"
 ```
 
 Make sure to replace `<graph-name>` with the name of
