@@ -165,7 +165,7 @@ First, clone `neurobagel/neurobagel_examples`:
 git clone https://github.com/neurobagel/neurobagel_examples.git
 ```
 
-The `neurobagel/api` repo comes with a helper script [add_data_to_graph.sh](https://github.com/neurobagel/api/blob/main/add_data_to_graph.sh) to automatically upload all JSONLD files in a directory to a user-specified graph database, with the option to clear the existing data in the database first (`--clear-data`). 
+The `neurobagel/api` repo comes with a helper script [add_data_to_graph.sh](https://github.com/neurobagel/api/blob/main/add_data_to_graph.sh) to automatically upload all JSONLD files in a directory to a user-specified graph database, with the option to clear the existing data in the database first. 
 
 To view all the command line arguments for `add_data_to_graph.sh`:
 ```bash
@@ -175,5 +175,7 @@ To view all the command line arguments for `add_data_to_graph.sh`:
 We will upload to the graph db we created above the data in the directory `neurobagel_examples/data-upload/pheno-bids-output`. To do this, run the script as follows:
 
 ```bash
-./add_data_to_graph.sh PATH/TO/neurobagel_examples/data-upload/pheno-bids-output localhost:7200 repositories/my_db/statements DBUSER DBPASSWORD 
+./add_data_to_graph.sh PATH/TO/neurobagel_examples/data-upload/pheno-bids-output localhost:7200 repositories/my_db/statements DBUSER DBPASSWORD \
+  --clear-data
 ```
+**NOTE:** Here we added the `--clear-data` flag to remove any existing data in the database (if the database is empty, the flag has no effect). You can choose to omit the flag or explicitly specify `--no-clear-data` (default behaviour) to skip this step.
