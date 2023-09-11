@@ -172,7 +172,23 @@ To view all the command line arguments for `add_data_to_graph.sh`:
 ./add_data_to_graph.sh --help
 ```
 
-We will upload to the graph db we created above the data in the directory `neurobagel_examples/data-upload/pheno-bids-output`. To do this, run the script as follows:
+> ℹ️ **Note: If you prefer to directly use `curl` requests to modify the graph database instead of the helper script**
+> 
+>    Add a single dataset to the graph database (example):
+>    ```bash
+>    curl -u "<USERNAME>: <PASSWORD>" -i -X POST http://localhost:5820/repositories/<DATABASE_NAME>/statements \
+>        -H "Content-Type: application/ld+json" \
+>        --data-binary @<DATASET_NAME>.jsonld
+>    ```
+>     
+>    Clear all data in the graph database (example):
+>    ```bash
+>    curl -u "<USERNAME>: <PASSWORD>" -X POST http://localhost:5820/repositories/<DATABASE_NAME>/statements \
+>        -H "Content-Type: application/sparql-update" \
+>        --data-binary "DELETE { ?s ?p ?o } WHERE { ?s ?p ?o }"
+>    ```
+
+We will upload to the graph db we created above the data in the directory `neurobagel_examples/data-upload/pheno-bids-output`. To do this, run the helper script as follows:
 
 ```bash
 ./add_data_to_graph.sh PATH/TO/neurobagel_examples/data-upload/pheno-bids-output localhost:7200 repositories/my_db/statements DBUSER DBPASSWORD \
