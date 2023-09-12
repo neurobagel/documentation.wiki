@@ -165,33 +165,39 @@ First, clone `neurobagel/neurobagel_examples`:
 git clone https://github.com/neurobagel/neurobagel_examples.git
 ```
 
-The `neurobagel/api` repo comes with a helper script [add_data_to_graph.sh](https://github.com/neurobagel/api/blob/main/add_data_to_graph.sh) to automatically upload all JSONLD files in a directory to a user-specified graph database, with the option to clear the existing data in the database first. 
+The `neurobagel/api` repo comes with a helper script [add_data_to_graph.sh](https://github.com/neurobagel/api/blob/main/add_data_to_graph.sh) to automatically upload all JSONLD files in a directory to a user-specified graph database, with the option to clear the existing data in the database first.
+_**A version of this script for a GraphDB endpoint is available from [here](https://gist.github.com/alyssadai/e10d0ba1d8e89d1564b7029b386e6637).**_
 
-To view all the command line arguments for `add_data_to_graph.sh`:
+Download the `add_data_to_graph_graphdb.sh` script:
 ```bash
-./add_data_to_graph.sh --help
+git clone https://gist.github.com/e10d0ba1d8e89d1564b7029b386e6637.git
+```
+
+To view all the command line arguments for the script:
+```bash
+./add_data_to_graph_graphdb.sh --help
 ```
 
 > ℹ️ **Note: If you prefer to directly use `curl` requests to modify the graph database instead of the helper script**
 > 
 >    Add a single dataset to the graph database (example):
 >    ```bash
->    curl -u "<USERNAME>: <PASSWORD>" -i -X POST http://localhost:5820/repositories/<DATABASE_NAME>/statements \
+>    curl -u "<USERNAME>: <PASSWORD>" -i -X POST http://localhost:7200/repositories/<DATABASE_NAME>/statements \
 >        -H "Content-Type: application/ld+json" \
 >        --data-binary @<DATASET_NAME>.jsonld
 >    ```
 >     
 >    Clear all data in the graph database (example):
 >    ```bash
->    curl -u "<USERNAME>: <PASSWORD>" -X POST http://localhost:5820/repositories/<DATABASE_NAME>/statements \
+>    curl -u "<USERNAME>: <PASSWORD>" -X POST http://localhost:7200/repositories/<DATABASE_NAME>/statements \
 >        -H "Content-Type: application/sparql-update" \
 >        --data-binary "DELETE { ?s ?p ?o } WHERE { ?s ?p ?o }"
 >    ```
 
-We will upload to the graph db we created above the data in the directory `neurobagel_examples/data-upload/pheno-bids-output`. To do this, run the helper script as follows:
+Now, we will upload to the graph db we created above the data in the directory `neurobagel_examples/data-upload/pheno-bids-output`. To do this, run the helper script as follows:
 
 ```bash
-./add_data_to_graph.sh PATH/TO/neurobagel_examples/data-upload/pheno-bids-output localhost:7200 repositories/my_db/statements DBUSER DBPASSWORD \
+./add_data_to_graph_graphdb.sh PATH/TO/neurobagel_examples/data-upload/pheno-bids-output localhost:7200 repositories/my_db DBUSER DBPASSWORD \
   --clear-data
 ```
 **NOTE:** Here we added the `--clear-data` flag to remove any existing data in the database (if the database is empty, the flag has no effect). You can choose to omit the flag or explicitly specify `--no-clear-data` (default behaviour) to skip this step.
