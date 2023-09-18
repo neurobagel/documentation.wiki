@@ -42,3 +42,16 @@ Example of a subject .tsv:
 - `SessionPath`: required - the file system path or datalad id of the session directory and the files in it
 - `NumSessions`: aggregate variable - int number of total available sessions for a subject
 - `Modality`: required (? unclear, what if no imaging?) - array of string values that represent imaging modalities available in this session
+
+
+## Troubleshooting the query tool
+When the query tool internally encounters a problem, it will display a generic error of "Oops, something went wrong" in the UI.
+To try to pinpoint the problem from the browser side, open the **Developer tools** in your browser and check for errors in the JavaScript **Console** tab as well as in the **Network** tab. 
+Since the **Network** panel only logs network activity while it is open, in the query tool page next to the panel, resubmit the query that previously resulted in the error. Then, click on the request that appears in the Network log to inspect the headers.
+
+### A note on CORS errors
+When there is a problem with how the API/graph or query tool was deployed, you may encounter errors when using the query tool that commonly take the form of a CORS error. 
+In the **Console**, this might look like error messages that contain `...blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.`
+
+This can, but _does not necessarily_ mean that the issue is with the allowed origins on the API side. CORS errors may appear more generically when there is a problem on the client side (or server side) that results in a failure in attempting a cross-origin request to the API.
+Similarly, these errors can arise when the response from the server simply does not having the expected header due to some reason (not limited to the actual origin being disallowed).
