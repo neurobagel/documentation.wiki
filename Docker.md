@@ -53,3 +53,7 @@ networks:
     name: api_default
 ```
 The api will be sending its requests to the port `5820` and not `5821`.
+
+### Note
+This may introduce issues for the API -> graph connection when the running API is not in the same Docker network as the graph, e.g. if you have locally spun up an API using Python but want to communicate with a Dockerized graph endpoint. 
+In this scenario, you would likely need to manually specify the _host_ port for the graph container in the query URL, rather than using the _container_ port.
