@@ -64,3 +64,9 @@ See: https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.to_markdown.h
 ## NPM
 
 `npm install` doesn't update the `node_modules` directory by default. It installs the dependencies listed in the `package.json` file into the `node_modules` directory. If the dependencies are already installed, `npm install` will not update them unless you specify the --force flag.
+
+
+## GitHub Actions
+
+### Workflow file syntax
+Job names otherwise referred to as job identifier by GitHub may only contain alphanumeric characters, '_', and '-'. IDs must start with a letter or '_' and and must be less than 100 characters.
