@@ -93,3 +93,10 @@ For this special case, we have a second workflow that can
 be triggered manually here: [https://github.com/neurobagel/planning/actions/workflows/manual_label_population_to_repos.yml](https://github.com/neurobagel/planning/actions/workflows/manual_label_population_to_repos.yml).
 This workflow will take **all** labels in the planning repo
 and copy / update them to all neurobagel repositories in one go.
+
+Finally we also have some Github automation to make it easier
+to track issues across repositories. 
+The [`add_iss2project` workflow](https://github.com/neurobagel/workflows/blob/8515e4510f8e3b0aa5fde16c4166fb69a93b8de8/template_workflows/add_iss2project.yml) is maintained
+in the workflows repository and synched with all repos from there (see above). 
+Whenever a new issue is opened in any of our repositories, 
+this workflow adds the issue to our neurobagel project.
