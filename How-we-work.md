@@ -58,3 +58,21 @@ Steps: Mention it during standup (or in the `#Neurobagel` channel) before making
 
 ## Daily standup
 Every day at 12 pm we meet and talk.
+
+## Automatic Github processes
+Neurobagel is built and maintained across several repositories,
+but our work is organized at the level of the entire organization.
+That means we have to synchronize issues, labels, checks, and 
+workflows across many repositories so they are consistent.
+
+### Synchronizing workflows
+Because that can get pretty repetitive and annoying,
+we use Github automation wherever we can to make our life easier.
+Github workflows that are needed in many repositories are 
+maintained in our [neurobagel/workflows repository](https://github.com/neurobagel/workflows), specifically in the [template_workflows directory](https://github.com/neurobagel/workflows/tree/main/template_workflows).
+To synchronize the template workflows to our other repos,
+we use [the `sync_wf` workflow](https://github.com/neurobagel/workflows/blob/main/.github/workflows/sync_wf.yml) that is unique to the workflow repo.
+The `sync_wf` workflow listens for changes in the template_workflows 
+directory and whenever one of the template workflows is edited,
+`sync_wf` opens a pull request against our other neurobagel repositories
+to copy or update the workflow there.
