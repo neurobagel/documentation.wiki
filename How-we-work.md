@@ -76,3 +76,20 @@ The `sync_wf` workflow listens for changes in the template_workflows
 directory and whenever one of the template workflows is edited,
 `sync_wf` opens a pull request against our other neurobagel repositories
 to copy or update the workflow there.
+
+### Synchronizing issues and labels
+We also want to use consistent labels across our
+repositories without having to re-create them everywhere
+or update them manually whenever we want to change them.
+All labels that are common to all repositories are maintained
+in [our planning repository](https://github.com/neurobagel/planning).
+
+Whenever a label in the planning repository is added or changed,
+our [`label_sync` workflow](https://github.com/neurobagel/planning/blob/main/.github/workflows/label_sync.yml) ensures that
+this change is propagated to all other repositories.
+
+When we create a new repository it won't have any labels yet.
+For this special case, we have a second workflow that can 
+be triggered manually here: [https://github.com/neurobagel/planning/actions/workflows/manual_label_population_to_repos.yml](https://github.com/neurobagel/planning/actions/workflows/manual_label_population_to_repos.yml).
+This workflow will take **all** labels in the planning repo
+and copy / update them to all neurobagel repositories in one go.
