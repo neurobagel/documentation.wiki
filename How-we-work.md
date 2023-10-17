@@ -100,3 +100,9 @@ The [`add_iss2project` workflow](https://github.com/neurobagel/workflows/blob/85
 in the workflows repository and synched with all repos from there (see above). 
 Whenever a new issue is opened in any of our repositories, 
 this workflow adds the issue to our neurobagel project.
+
+**Note**: Because we are synchronisation labels from the planning repo, 
+you should only create or edit labels inside of the planning repo.
+An exception is if you want a label to only exist in a specific repo.
+In this case, you should create the label in this repo, 
+it will not be synced or edited by the synchronisation workflow.
