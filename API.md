@@ -29,4 +29,20 @@ Additional notes:
 - out of curiosity I'd be interested if `allow CORS but don't return `*` in the header` and how that could be achieved
 
 
+## Neurobagel-hosted APIs
 
+Server name: `fairmount`  
+IP: 206.12.99.17
+
+API | graph backend | port | URL
+---- | ---- | ---- | ----
+open_neuro | Stardog | 8000 | https://api.neurobagel.org
+federation | N/A | 8080 | https://federate.neurobagel.org
+
+Server name: `st-viateur`  
+IP: 206.12.89.194
+
+API | graph backend | port
+---- | ---- | ---- |
+PPMI | GraphDB | 8888
+QPN | GraphDB | 8080
