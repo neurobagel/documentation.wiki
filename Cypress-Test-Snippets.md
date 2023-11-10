@@ -158,6 +158,32 @@ cy.mount(ComponentName, {
 );
 ```
 
+**Note**: It is usually better to completely mock the return value of 
+a getter rather than trying to import the getter from the store.
+This is for three reasons:
+
+1. Getters in Vuex take iterative inputs ([see e.g. here](https://github.com/neurobagel/annotation_tool/blob/a5f85a9a8e1a97d6f13c525e59f4b1c1c75dfc4d/store/index.js#L300C2-L308))
+in the store and unit tests ([see here](https://github.com/neurobagel/annotation_tool/blob/a5f85a9a8e1a97d6f13c525e59f4b1c1c75dfc4d/cypress/unit/store-getter-getColumnDescription.cy.js#L19))
+**but** when we use them in components they behave like regular functions ([see here](https://github.com/neurobagel/annotation_tool/blob/a5f85a9a8e1a97d6f13c525e59f4b1c1c75dfc4d/components/column-linking-table.vue#L67)). 
+If we import a getter during non-e2e testing (i.e. when the app is not running),
+we would first have to turn the getter into a regular function ourselves
+by passing an also mocked store object to it.
+2. Getter scan have other getters as dependencies. 
+Not only will all of these getters have to be made into normal functions
+as well, but so do their dependencies in turn, and so on.
+Additionally all of these getters depend on different parts of the 
+store to be mocked, so we can quickly approach a situation where
+we are almost mocking the entire app at runtime, just to make a 
+component test "easier".
+3. Importing getters is less readable than just showing what
+information the mocked getter will give to the component.
+This is maybe the most important reason, because readability
+is key for our tests.
+
+**In short**: mock getters as simple return objects everywhere.
+The only exception is when you are unit-testing the getter itself.
+
+
 #### Pass a Vuex State Field (or Simulating a mapState Field)
 ```javascript
 cy.mount(ComponentName, {  
