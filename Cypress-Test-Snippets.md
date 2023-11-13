@@ -168,7 +168,7 @@ in the store and unit tests ([see here](https://github.com/neurobagel/annotation
 If we import a getter during non-e2e testing (i.e. when the app is not running),
 we would first have to turn the getter into a regular function ourselves
 by passing an also mocked store object to it.
-2. Getter scan have other getters as dependencies. 
+2. Getter can have other getters as dependencies. 
 Not only will all of these getters have to be made into normal functions
 as well, but so do their dependencies in turn, and so on.
 Additionally all of these getters depend on different parts of the 
