@@ -106,3 +106,32 @@ you should only create or edit labels inside of the planning repo.
 An exception is if you want a label to only exist in a specific repo.
 In this case, you should create the label in this repo, 
 it will not be synced or edited by the synchronisation workflow.
+
+### Updating the Personal Access Tokens
+Our GH action workflows rely on https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens .
+Currently they are created by @surchs for the @neurobagel org.
+However, these PATs expire - e.g. after 60 days.
+
+To keep the lights on for our workflows, two things have to be done when PATs expire:
+
+1. **Renew the PAT**. If you do this while the old PAT is still valid, you
+can just use the "renew" button in the Github interface. You will also get a link
+to this "renew" button in the email from GitHub that reminds you the PAT will expire
+2. **Copy the new PAT into the organization secrets**. When you renew a PAT you 
+also change the PAT secret. Make sure to copy that secret before closing the tab,
+because you will only be able to see it once. When you have copied it, make
+sure to update the organization secrets here: https://github.com/neurobagel/documentation/settings/secrets/actions
+with the new value. Make sure you update the correct secret with the PAT that
+has the correct permissions. In our GH worklows we refer to the secret by name,
+and they need to have the right permissions.
+
+Secret names and permissions:
+
+- **NB_PROJECT_PAT**:
+  - Org permission: Read and Write access to organization projects
+  - Repo permission: Read access to metadata
+  - Repo permission: Read and Write access to code, issues, and pull requests
+- **NB_PR_PAT**:
+  - Org permission: -
+  - Repo permission: Read access to metadata
+  - Repo permission: Read and Write access to actions, code, issues, pull requests, and workflows
