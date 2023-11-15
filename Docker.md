@@ -57,3 +57,34 @@ The api will be sending its requests to the port `5820` and not `5821`.
 ### Note
 This may introduce issues for the API -> graph connection when the running API is not in the same Docker network as the graph, e.g. if you have locally spun up an API using Python but want to communicate with a Dockerized graph endpoint. 
 In this scenario, you would likely need to manually specify the _host_ port for the graph container in the query URL, rather than using the _container_ port.
+
+## Setting environment variables
+
+### docker compose
+- `environment` instruction for a specific serve (`in docker-compose.yml`)
+  - Defines variables to be set inside the container (compose config file itself cannot see the variables)
+- `env_file` instruction for a specific service (`in docker-compose.yml`) 
+  - Only sets variables inside the container (compose config file itself cannot see the variables)
+  - Can replace / works without `environment` instruction to set variables in the container
+  - Values inside specified env file can be quoted or unquoted, with same result in `docker compose config`
+- `--env-file` CLI argument (e.g., `docker compose --env-file custom.env ...`)
+  - Only seen by the compose config itself, **UNLESS** the `environment` instruction is also used (in which case, variables that are defined under `environment` which also have a value inside the specified env file are passed to and can be used inside the container)
+  - Essentially just for specifying a custom path for the `.env` file, and works the same as having a file named `.env` (in which case the `--env-file` argument is not needed)
+  - Does not care about quotes around variable values in the file
+
+### docker CLI (docker run)
+All three options below can set variables **inside** the container.
+
+- `ENV` instruction in dockerfile
+  - Should work the same as `--env` / `-e` command-line argument (e.g., `docker run -e MYVAR=MYVALUE`), and doesn't care about quotes
+  - Not required for an environment variable to be available to code in the container, such as if one of the below two options are used
+- `--env-file` CLI argument
+  - Cares about quotes for values inside specified file, does not do any parameter expansion for values inside the file (i.e., for `VAR=VALUE`, the VALUE is passed in exactly as is, as a literal)
+    - See:
+       - https://github.com/docker/for-linux/issues/1208
+       - https://github.com/docker/cli/issues/4347#issuecomment-1590210864
+  - **IMPORTANT**: THIS IS (FOR SOME REASON) **NOT** THE SAME FUNCTIONALLY AS THE `--env-file` CLI ARGUMENT FOR DOCKER COMPOSE!
+    - See this commment https://github.com/docker/cli/issues/4347#issuecomment-1590214094 from a Docker maintainer
+  - Unfortunately these caveats are not very well documented
+- `--env`/`-e` CLI argument
+  - Doesn't care about quotes, will **override** the same variable set via `ENV` instruction in the dockerfile
