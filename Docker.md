@@ -61,7 +61,7 @@ In this scenario, you would likely need to manually specify the _host_ port for 
 ## Setting environment variables
 
 ### docker compose
-- `environment` instruction for a specific serve (`in docker-compose.yml`)
+- `environment` instruction for a specific service (`in docker-compose.yml`)
   - Defines variables to be set inside the container (compose config file itself cannot see the variables)
 - `env_file` instruction for a specific service (`in docker-compose.yml`) 
   - Only sets variables inside the container (compose config file itself cannot see the variables)
