@@ -53,19 +53,3 @@ An example is "Smoker" vs "Cancer". The former is an observation, the latter a d
 **Importantly**: SNOMED has categories for observation **and** disorders.
 So we cannot deduce from a term being in the SNOMED namespace that is a diagnosis.
 (e.g. "Smoker" exists in snomed - snomed:77176002)
-
-## Assessment tool availability is too strict
-
-Right now we think of assessment tools as something
-a participant either has (successfully completed) 
-or doesn't have (either completely lacking or incomplete).
-
-The way we implement it is that an assessment tool
-is counted as "available" for a participant if:
-
-- there is one or multiple columns that are `partOf` the assessment tool
-- the row for the participant in question does not have `any` missing values
-
-Or in other words: all columns that are `partOf` the tool, 
-must not have missing values for the tool to be counted
-as available.
