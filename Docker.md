@@ -72,19 +72,32 @@ In this scenario, you would likely need to manually specify the _host_ port for 
   - Essentially just for specifying a custom path for the `.env` file, and works the same as having a file named `.env` (in which case the `--env-file` argument is not needed)
   - Does not care about quotes around variable values in the file
 
+Some important references:
+- https://docs.docker.com/compose/environment-variables/set-environment-variables/
+- https://docs.docker.com/compose/compose-file/05-services/ (see sections on `env_file` and `environment`)
+- https://docs.docker.com/compose/environment-variables/env-file/
+- https://docs.docker.com/compose/environment-variables/envvars-precedence/
+
 ### docker CLI (docker run)
 All three options below can set variables **inside** the container.
 
 - `ENV` instruction in dockerfile
-  - Should work the same as `--env` / `-e` command-line argument (e.g., `docker run -e MYVAR=MYVALUE`), and doesn't care about quotes
+  - Should work the same as `--env` / `-e` command-line argument (e.g., `docker run -e MYVAR=MYVALUE`)
+  - Quotes are needed for variable values with spaces
   - Not required for an environment variable to be available to code in the container, such as if one of the below two options are used
 - `--env-file` CLI argument
-  - Cares about quotes for values inside specified file, does not do any parameter expansion for values inside the file (i.e., for `VAR=VALUE`, the VALUE is passed in exactly as is, as a literal)
+  - Interprets value exactly as is inside specified file (including any quotes), does not do any parameter expansion for values inside the file (i.e., for `VAR=VALUE`, the VALUE is passed in exactly as is, as a literal)
     - See:
        - https://github.com/docker/for-linux/issues/1208
        - https://github.com/docker/cli/issues/4347#issuecomment-1590210864
   - **IMPORTANT**: THIS IS (FOR SOME REASON) **NOT** THE SAME FUNCTIONALLY AS THE `--env-file` CLI ARGUMENT FOR DOCKER COMPOSE!
     - See this commment https://github.com/docker/cli/issues/4347#issuecomment-1590214094 from a Docker maintainer
-  - Unfortunately these caveats are not very well documented
+  - Unfortunately these caveats are not very well documented 😢
 - `--env`/`-e` CLI argument
-  - Doesn't care about quotes, will **override** the same variable set via `ENV` instruction in the dockerfile
+  - Quotes are needed for variable values with spaces, will **override** the same variable set via `ENV` instruction in the dockerfile
+
+Some important references:
+- https://docs.docker.com/engine/reference/commandline/run/#env
+- https://docs.docker.com/engine/reference/builder/#env
+- https://stackoverflow.com/a/63640896 (this answer mostly explains `ARG`/`ENV` but also covers some info on both `docker run` and `docker compose`)
+  - a summary of https://vsupalov.com/docker-arg-env-variable-guide/
