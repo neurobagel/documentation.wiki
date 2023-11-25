@@ -44,5 +44,5 @@ IP: 206.12.89.194
 
 API/graph database name | graph backend | port
 ---- | ---- | ---- |
-ppmi | GraphDB | 8888
-qpn | GraphDB | 8080
+mni_ppmi | GraphDB | 8888
+mni_qpn | GraphDB | 8080
