@@ -16,7 +16,7 @@
 4. Upload the JSONLD data in `openneuro-annotations` to our `open_neuro` graph database, clearing the existing data in the graph
 
 ## Problems encountered when updating the forks (OpenNeuroDatasets-JSONLD)
-- 7/448 datasets from openneuro-annotations could not be found in OpenNeuroDatasets (these are the ones that weren't cloned)
+- 7/448 datasets from openneuro-annotations could not be found in OpenNeuroDatasets - these datasets exist in https://datasets.datalad.org/openneuro, but not in OpenNeuroDatasets/OpenNeuroDatasets-JSONLD
 - 7/448 datasets from openneuro-annotations could not be updated in OpenNeuroDatasets-JSONLD
    - `fatal: Not possible to fast-forward, aborting.` -> could not be brought up-to-date with their upstreams, and so new `participant.json` files also were not pushed successfully
 - 2/448 datasets failed due to upstream default branch `main` not being found
