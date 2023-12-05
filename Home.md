@@ -1,3 +1,6 @@
 Welcome to the Neurobagel internal wiki!
 
-This is where we document useful things we've learned, internal processes, and other developer-oriented info about our tools.
+This serves as a reference of useful things we've learned, internal processes, and other developer-oriented info about our tools.
+
+### Shortcuts
+- [Neurobagel-hosted APIs](https://github.com/neurobagel/documentation/wiki/API#neurobagel-hosted-apis)
