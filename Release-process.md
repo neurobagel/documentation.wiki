@@ -41,7 +41,7 @@ Specifically:
     - i.e. for a new release called `"v0.2.4"` the Release title would also be `"v0.2.4"`
 4. Use the "generate release notes" button to add the `git log` since the last release
     - This also adds a section about new contributors!
-5. Edit the changelog
+5. Edit the changelog (see also the [Example release notes template](https://github.com/neurobagel/documentation/wiki/Release-process/#example-release-notes-template))
     - for minor and major versions (optional for patches) add a short description of the release on top of the changelog
     - e.g. "This release introduces new functionality for EEG data" or "This release introduces a breaking change in the XYZ workflow ..."
     - sort the changelog by type of change (i.e. a section with all of the `[FIX]` changes, one for all the `[FEAT]`, and so on)
@@ -76,3 +76,23 @@ The goal for releases is:
 - **Release often** - A release should not be a major thing that we only do every couple of months. 
 - **Release regularly** - As much as we can, the releases should be at regular intervals. This may mean that different tools have different release intervals.
 - **Release when it makes sense** - The idea is that we only push released versions to our deployments. So not every merged PR will get deployed. But we will want to deploy and thus release whenever we fix an important bug or a new feature.
+
+
+## Example release notes template
+
+## Summary
+_This release introduces X._
+_This release includes a breaking change to Y._
+
+## What's Changed
+_(Aim to group changes of the same type/prefix)_
+
+### New or improved features ✨
+
+### Changes to the data model for inputs/outputs :gear:
+
+### Documentation updates 📜
+
+### Bug fixes 🛠️
+
+### Other changes 🧹
