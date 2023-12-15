@@ -4,3 +4,4 @@ This serves as a reference of useful things we've learned, internal processes, a
 
 ### Shortcuts
 - [Neurobagel-hosted APIs](https://github.com/neurobagel/documentation/wiki/API#neurobagel-hosted-apis)
+- [How we work](https://github.com/neurobagel/documentation/wiki/How-we-work)
