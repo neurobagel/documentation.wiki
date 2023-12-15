@@ -128,11 +128,12 @@ and they need to have the right permissions.
 Secret names and permissions:
 
 - **NB_PROJECT_PAT**:
+  - we use this PAT to add new issues to the board
   - Org permission: Read and Write access to organization projects
   - Repo permission: Read access to metadata
   - Repo permission: Read and Write access to code, issues, and pull requests
 - **NB_PR_PAT**:
-  - 
+  - We use this PAT to discover PRs opened by bots and to move them to the board
   - Org permission: -
   - Repo permission: Read access to metadata
   - Repo permission: Read and Write access to actions, code, issues, pull requests, and workflows
