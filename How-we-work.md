@@ -132,6 +132,17 @@ Secret names and permissions:
   - Repo permission: Read access to metadata
   - Repo permission: Read and Write access to code, issues, and pull requests
 - **NB_PR_PAT**:
+  - 
   - Org permission: -
   - Repo permission: Read access to metadata
   - Repo permission: Read and Write access to actions, code, issues, pull requests, and workflows
+- **NB_PAT_RELEASE**
+  - We use this PAT to make automatic releases with [intuit/auto](https://github.com/intuit/auto)
+  - Org permission: -
+  - Repo permission: Read access to metadata
+  - Repo permission: Read and Write access to actions, code, commit statuses, deployments, pull requests, repository hooks, and workflows
+- **LAB_PAT**
+  - We use this PAT to synchronize labels across repositories
+  - Org permissions: Read and Write access to organization actions variables and organization projects
+  - Repo permissions: Read access to metadata
+  - Repo permissions: Read and Write access to actions, issues, and pull requests
