@@ -147,3 +147,59 @@ Secret names and permissions:
   - Org permissions: Read and Write access to organization actions variables and organization projects
   - Repo permissions: Read access to metadata
   - Repo permissions: Read and Write access to actions, issues, and pull requests
+
+### Testing out GitHub workflows locally using `netkos/act`
+
+[act](https://github.com/nektos/act) allows you to locally run workflows in a repository, which is useful when you want to check the behavior of a workflow you have changed, but that workflow does not run on a PR (normally, you might have to merge your changes first and then directly run the workflow on `main`, which can be a bit annoying).
+
+The documentation for `act` is pretty clear, and can be found in both the repository README and their user guide https://nektosact.com/.
+
+`act` will need to be installed locally, and needs Docker to work. You can find the installation instructions for your system [here](https://github.com/nektos/act?tab=readme-ov-file#installation).
+
+For example, this is what I did (I don't have homebrew, so I just installed it as a bash script):
+```bash
+curl -s https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash
+
+# then, I moved it to my /usr/bin so it's executable as a command
+sudo mv bin/act /usr/bin
+
+# remove leftover directory
+rm bin
+
+# check if it works
+act --help
+```
+
+Here's an example of how to run it on a specific workflow from a repository, e.g., `neurobagel/bagel-cli`:
+
+```bash
+cd bagel-cli
+```
+
+We can first list which jobs and workflows are available in the repo
+```bash
+act -l
+```
+
+Let's assume we want to run the job "auto-release" from the release.yaml workflow. **This job requires the `NB_PAT_RELEASE` PAT, so when we run it locally, we will also need to provide a valid PAT under this variable name for `act` to use.** Here, I used my own fine-grained PAT created with the same permissions as `NB_PAT_RELEASE`, and provided it using the [`--secret-file` option](https://github.com/nektos/act?tab=readme-ov-file#secrets):
+
+I first created a file called `my.secrets`:
+```bash
+NB_PAT_RELEASE=[my PAT value copied from GitHub]
+```
+
+Then, I passed it to act when calling the job:
+```bash
+# note that this doesn't actually create a release on GitHub
+act -j auto-release -W .github/workflows/release.yaml --secret-file ../my.secrets
+```
+
+You should see a message `Job succeeded` when the job completes successfully.
+
+NOTE 1: Based on the docs, I think you shouldn't _have_ to specify the workflow path in addition to the job ID, but for some reason when I tried it without the `-W` flag, I got a `Could not find any stages to run` error. I think this is related to https://github.com/nektos/act/issues/1993.
+
+NOTE 2: You can try a dry-run first, e.g.
+```bash
+act -j auto-release -W .github/workflows/release.yaml --secret-file ../my.secrets -n
+```
+but I'm not sure how far the dry-run actually goes/how helpful this is. For example, I first tried a dry-run locally but forgot to provide the secrets file needed for `auto-release`, and still got a "Job succeeded" message. Then when I ran it not as a dry run, the job failed. 🤷 So the dry-run might not actually 'catch' all problems.
