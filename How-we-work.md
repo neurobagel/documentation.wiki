@@ -151,7 +151,7 @@ Secret names and permissions:
 ## Testing out GitHub workflows locally using `netkos/act`
 
 [act](https://github.com/nektos/act) allows you to locally run workflows in a repository.
-This is useful when you want to quickly check (see also the [Limitations](https://github.com/neurobagel/documentation/wiki/How-we-work/_edit#limitations) section below!) the behavior of a workflow you have changed, but that workflow does not run on a PR (normally, you might have to merge your changes first and then directly run the workflow on `main`, which can be a bit annoying).
+This is useful when you want to quickly check (see also the [Limitations](https://github.com/neurobagel/documentation/wiki/How-we-work#limitations) section below!) the behavior of a workflow you have changed, but that workflow does not run on a PR (normally, you might have to merge your changes first and then directly run the workflow on `main`, which can be a bit annoying).
 
 The documentation for `act` is pretty clear, and can be found in the repository README and their [user guide](https://nektosact.com/). Their [example commands](https://github.com/nektos/act?tab=readme-ov-file#example-commands) are especially helpful.
 
