@@ -148,19 +148,20 @@ Secret names and permissions:
   - Repo permissions: Read access to metadata
   - Repo permissions: Read and Write access to actions, issues, and pull requests
 
-### Testing out GitHub workflows locally using `netkos/act`
+## Testing out GitHub workflows locally using `netkos/act`
 
-[act](https://github.com/nektos/act) allows you to locally run workflows in a repository, which is useful when you want to check the behavior of a workflow you have changed, but that workflow does not run on a PR (normally, you might have to merge your changes first and then directly run the workflow on `main`, which can be a bit annoying).
+[act](https://github.com/nektos/act) allows you to locally run workflows in a repository.
+This is useful when you want to quickly check (see also the [Limitations](https://github.com/neurobagel/documentation/wiki/How-we-work/_edit#limitations) section below!) the behavior of a workflow you have changed, but that workflow does not run on a PR (normally, you might have to merge your changes first and then directly run the workflow on `main`, which can be a bit annoying).
 
-The documentation for `act` is pretty clear, and can be found in both the repository README and their user guide https://nektosact.com/.
+The documentation for `act` is pretty clear, and can be found in the repository README and their [user guide](https://nektosact.com/). Their [example commands](https://github.com/nektos/act?tab=readme-ov-file#example-commands) are especially helpful.
 
-`act` will need to be installed locally, and needs Docker to work. You can find the installation instructions for your system [here](https://github.com/nektos/act?tab=readme-ov-file#installation).
+`act` needs to be installed locally, and needs Docker to work. System-specific installation instructions [here](https://github.com/nektos/act?tab=readme-ov-file#installation).
 
 For example, this is what I did (I don't have homebrew, so I just installed it as a bash script):
 ```bash
 curl -s https://raw.githubusercontent.com/nektos/act/master/install.sh | sudo bash
 
-# then, I moved it to my /usr/bin so it's executable as a command
+# then, move it to my /usr/bin so it's executable as a command
 sudo mv bin/act /usr/bin
 
 # remove leftover directory
@@ -170,18 +171,17 @@ rm bin
 act --help
 ```
 
-Here's an example of how to run it on a specific workflow from a repository, e.g., `neurobagel/bagel-cli`:
-
-```bash
-cd bagel-cli
-```
+A more detailed example of how to run it on a specific workflow from a repository, e.g., `neurobagel/bagel-cli`:
 
 We can first list which jobs and workflows are available in the repo
 ```bash
+cd bagel-cli
 act -l
 ```
 
-Let's assume we want to run the job "auto-release" from the release.yaml workflow. **This job requires the `NB_PAT_RELEASE` PAT, so when we run it locally, we will also need to provide a valid PAT under this variable name for `act` to use.** Here, I used my own fine-grained PAT created with the same permissions as `NB_PAT_RELEASE`, and provided it using the [`--secret-file` option](https://github.com/nektos/act?tab=readme-ov-file#secrets):
+Let's assume we want to run the job `auto-release` from the release.yaml workflow. 
+This job requires the `NB_PAT_RELEASE` PAT, we will also need to provide a valid PAT under this variable name for `act` to use.
+Here, I used my own fine-grained PAT created with the same permissions as `NB_PAT_RELEASE`, and provided it using the [`--secret-file` option](https://github.com/nektos/act?tab=readme-ov-file#secrets):
 
 I first created a file called `my.secrets`:
 ```bash
@@ -190,16 +190,42 @@ NB_PAT_RELEASE=[my PAT value copied from GitHub]
 
 Then, I passed it to act when calling the job:
 ```bash
-# note that this doesn't actually create a release on GitHub
 act -j auto-release -W .github/workflows/release.yaml --secret-file ../my.secrets
 ```
 
-You should see a message `Job succeeded` when the job completes successfully.
+You should see a message `Job succeeded` when the job completes successfully (Note: you might still get this message even when not all steps in the job have been entirely completed - see Limitations section below).
 
-NOTE 1: Based on the docs, I think you shouldn't _have_ to specify the workflow path in addition to the job ID, but for some reason when I tried it without the `-W` flag, I got a `Could not find any stages to run` error. I think this is related to https://github.com/nektos/act/issues/1993.
+### Limitations
+*While `act` aims to replicate the GitHub Actions environment, certain aspects will differ when the workflows are run in your local repo. 
+As a result, some local adjustments might be necessary for specific jobs, while the context of other jobs may be too specific/constrained to run properly or to completion using `act`.
 
-NOTE 2: You can try a dry-run first, e.g.
+For example, given that our `release.yaml` workflow is configured to run only on pushes to the `main` branch, and also relies on merging PRs with the `release` label to actually initiate the release and calculate the version bump, etc., it appears that 1) running in the workflow with `act` on a non-`main` branch does not actually initiate the release creation, and 2) even running it on `main` is not sufficient to cause a release to be published with an appropriate version number.
+For example, the run on `main` would end with the following:
+```bash
+| ✔  success   Calculated SEMVER bump:
+| ✔  success   Calculated version bump: none
+| ℹ  info      No version published.
+| ✔  success   Teardown `auto`
+[auto release/auto-release]   ✅  Success - Main Release
+[auto release/auto-release] Cleaning up container for job auto-release
+[auto release/auto-release] 🏁  Job succeeded
+```
+(In this case, the local run still finishes with a Success message, which is a little bit misleading!)
+These types of jobs likely require additional context 'mocking' to run properly that `act` may not be able to support.
+
+Another apparent limitation is jobs that require some kind of uploader/uploading to an external service, such as test workflows that upload coverage reports to Coveralls/Codecov. 
+These jobs, when run locally, seem to consistently fail at the step of uploading/posting the coverage report (regardless of repository or the coverage suite used).
+One possible workaround is to skip the step that posts the coverage data, following the instructions [here](https://github.com/nektos/act?tab=readme-ov-file#skipping-steps) (have not tested).
+
+### Other important notes
+NOTE 1: Based on the docs, I think you shouldn't _have_ to specify the workflow path in addition to the job ID, but for some reason when I tried it without the `-W` flag, I got a `Could not find any stages to run` error. I think this is an open issue, https://github.com/nektos/act/issues/1993.
+
+NOTE 2: If passing a secrets file to the `act` command which contains `GITHUB_TOKEN`, **the variable cannot be defined inside the file as follows**:
+`GITHUB_TOKEN="$(gh auth token)"` (unlike when passing the `GITHUB_TOKEN` directly using `-s GITHUB_TOKEN`), because the .secrets file does not support this kind of expansion syntax. See https://github.com/nektos/act/issues/2130#issuecomment-1859288328 and https://nektosact.com/beginner/index.html#envsecrets-files-structure for more info. 
+As a work around, you can echo the value into the file instead, e.g.: `echo GITHUB_TOKEN=$(gh auth token) >> my.secrets`
+
+NOTE 2: You can also try a dry-run first, e.g.
 ```bash
 act -j auto-release -W .github/workflows/release.yaml --secret-file ../my.secrets -n
 ```
-but I'm not sure how far the dry-run actually goes/how helpful this is. For example, I first tried a dry-run locally but forgot to provide the secrets file needed for `auto-release`, and still got a "Job succeeded" message. Then when I ran it not as a dry run, the job failed. 🤷 So the dry-run might not actually 'catch' all problems.
+but I'm not sure how far the dry-run actually goes/how helpful this is. For example, I first tried a dry-run locally but forgot to provide the secrets file needed for `auto-release`, and still got a "Job succeeded" message. Then when I ran it not as a dry run, the job failed. 🤷 So the dry-run doesn't seem to actually 'catch' all problems by default.
