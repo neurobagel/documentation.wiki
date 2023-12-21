@@ -23,3 +23,10 @@
 
 ### CLI failures
 - 3/441 datasets failed because both `master` and `main` branches exist, but upstream now uses `main` so this was the fork branch updated, but the 'default' branch that is used by the CLI is still master
+
+
+### Internal issues relevant to updating the OpenNeuro node
+- https://github.com/neurobagel/project/issues/144
+- https://github.com/neurobagel/planning/issues/50
+- https://github.com/neurobagel/planning/issues/93
+- https://github.com/neurobagel/planning/issues/67
