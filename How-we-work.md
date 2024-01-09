@@ -141,7 +141,7 @@ Secret names and permissions:
   - We use this PAT to make automatic releases with [intuit/auto](https://github.com/intuit/auto)
   - Org permission: -
   - Repo permission: Read access to metadata
-  - Repo permission: Read and Write access to actions, code, commit statuses, deployments, pull requests, repository hooks, and workflows
+  - Repo permission: Read and Write access to actions, code, commit statuses, deployments, issues, pull requests, repository hooks, and workflows
 - **LAB_PAT**
   - We use this PAT to synchronize labels across repositories
   - Org permissions: Read and Write access to organization actions variables and organization projects
