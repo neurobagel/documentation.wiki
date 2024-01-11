@@ -142,6 +142,11 @@ Secret names and permissions:
   - Org permission: -
   - Repo permission: Read access to metadata
   - Repo permission: Read and Write access to actions, code, commit statuses, deployments, issues, pull requests, repository hooks, and workflows
+- **NB_PAT_RELEASE_PROTECTED** (created by @alyssadai)
+  - We use this PAT to be able to automatically release on protected branches using the [protected-branch plugin](https://www.npmjs.com/package/@auto-it/protected-branch) for [intuit/auto](https://github.com/intuit/auto). This requires a different PAT than `NB_PAT_RELEASE` since a CHANGELOG PR is auto-created as part of the process, but a PR author cannot approve their own PR.
+  - Org permission: -
+  - Repo permission: Read access to metadata
+  - Repo permission: Read and Write access to actions, code, commit statuses, deployments, issues, pull requests, repository hooks, and workflows
 - **LAB_PAT**
   - We use this PAT to synchronize labels across repositories
   - Org permissions: Read and Write access to organization actions variables and organization projects
