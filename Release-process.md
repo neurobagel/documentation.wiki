@@ -37,21 +37,52 @@ The goal for releases is:
 - **Release when it makes sense** - The idea is that we only push released versions to our deployments. So not every merged PR will get deployed. But we will want to deploy and thus release whenever we fix an important bug or a new feature.
 
 
-## Auto-releasing using `intuit/auto` (WIP)
+## Auto-releasing using `intuit/auto`
 
 ### Context
-- This is done using a workflow called `release.yaml` and the `.autorc` configuration file
-  - Note that the workflow uses PATs (not `GITHUB_TOKEN`, which doesn't have sufficient permissions) that have (among other permissions) R+W permissions to both issues and pull requests
+- This is done using a workflow called `release.yaml` and the `.autorc` configuration file in each repo
+  - Note that the workflow uses PATs (not `GITHUB_TOKEN`, which doesn't have sufficient permissions) that have, among other permissions, R+W permissions to both issues and pull requests
 
 ### About PR labels
-- `auto` uses custom labels applied to **pull requests** in a repo to determine when a release is made, which PRs are included in the release (and under what CHANGELOG heading), and to calculate the version bump for the release (major/minor/patch)
+- `auto` uses custom labels applied to **PRs** in a repo to determine when a release is made, which PRs are included in the release (and under what CHANGELOG heading), and to calculate the version bump for the release (major/minor/patch)
   - Each of these PR labels has one associated `releaseType` (defined in `.autorc`) that basically describes the version bump that should happen if a release were to be made containing only a PR with that label applied, and also the version bump if the label were paired with others (of potentially different `releaseType`s) on the same PR
-    - Possible label `releaseType`s: "major", "minor", "patch", "skip", "none", "release" (**note that these do not refer to the labels themselves, which can have different names!**)
+    - Possible label `releaseType`s: "major", "minor", "patch", "skip", "none", "release" (**note that these do not refer to the labels themselves, which can have different names**)
     - Multiple labels can have the same `releaseType`
     - Labels with a `releaseType` of "major"/"minor"/"patch" are called SEMVER labels - these are used to calculate the final version bump for a release
 
+### Automatically creating the PR labels in a repo
+Note: as long as the label properties don't change, this step only needs to be done once in the `planning` repo, since the labels will then be propagated to all other repos via our label syncing workflow.
+
+1. Install auto using binary on local machine
+```bash
+# replace the auto version if needed
+curl -LJO https://github.com/intuit/auto/releases/download/v11.0.4/auto-linux.gz
+
+gunzip auto-linux.gz ~/auto
+chmod +x ~/auto
+
+# check that it works
+~/auto --help
+```
+
+2. `cd` into the repo in which you want to create the labels
+```bash
+cd neurobagel/planning
+```
+
+3. Ensure the `.autorc` file is available at the root of the repo
+
+4. Create a `.env` file in the repo root with the variable `GH_TOKEN` containing the value of a PAT with repo R+W access to at least issues and code (contents)
+```bash
+GH_TOKEN=value_of_your_pat_here
+```
+
+5. Run `auto create-labels` from the repo root
+
+6. Check that the list of created labels corresponds to the ones in your `.autorc`
+
 ### Our configuration
-You can find our PR label configuration here: [ADD LINK]  
+You can find our PR label configuration here: [ADD LINK WHEN READY]  
 The default PR label, if no labels are applied, is `pr-patch` (which also has `"releaseType": "patch"`).
 
 Our current `auto` configuration only releases _when a PR with the `release` **label** applied has been merged_.
@@ -59,25 +90,26 @@ Our current `auto` configuration only releases _when a PR with the `release` **l
 When this happens, all PRs that have been merged since the last release are collected and `auto` looks at the PR label(s) on each to figure out:
   - if the PR should be included in the changelog
     - if a PR has a label of `skip-release` (has `"releaseType": "skip"`) this always takes precedence over other SEMVER labels on the same PR
-    - if so, what changelog heading it should go under (based "changelogTitle" label attribute in `.autorc`)
+  - if so, what changelog heading it should go under (based "changelogTitle" label attribute in `.autorc`)
 
 Finally, `auto` looks for the highest-priority `releaseType` among the included PRs based on their labels, and increments either the major, minor, or patch version accordingly.
 
-### Steps to release using labels
-- To ensure that PRs since the last release end up under the appropriate heading in the changelog, when opening a PR, the author should always manually apply at least one special PR label from our `.autorc` config (note: the `pr-patch` label is used by default behind the hood if no labels are applied, but we should try to always intentionally apply these to avoid having to modify changelog sections after a release)
-  - For most changes, the author should choose one* label starting with the `pr-` prefix
-  - If a PR should be excluded from the changelog (e.g., it is some small automation PR that is not user-relevant), the 'skip-release' label should be applied
-- To auto-release after the PR you are working on is merged, apply the `release` label to the PR along with a relevant `pr-` prefixed label (double check: if no `pr-` labels are applied, the default one used _should_ be `pr-patch`)
-- To include extra release notes in the changelog, you can do so by modifying the PR description following the instructions here: https://intuit.github.io/auto/docs/generated/changelog#additional-release-notes
-- Once your release PR is merged, make sure to check that the release was created successfully with the expected tag + SEMVER (you can also double check that the `release.yaml` workflow in the repo succeeded), and double check the changelog
+### Create a release
+1. To ensure that PRs since the last release end up under the appropriate heading in the changelog, when opening a PR, the author should always manually apply at least one PR label from our `.autorc` config (note: the `pr-patch` label is used by default behind the hood if no labels are applied, but we should aim to intentionally apply these to avoid having to modify changelog sections after a release)
+    - For most changes, the author should choose the most relevant* label starting with the `pr-` prefix
+    - If a PR should be excluded from the changelog (e.g., some small automation PR that is not user-relevant), the 'skip-release' label should be applied
+2. To auto-release after the PR you are working on is merged, apply the `release` label to the PR along with a relevant `pr-` prefixed label (note to double check: if no `pr-` labels are applied, the default one used _should_ be `pr-patch`)
+3. To include extra release notes in the changelog, you can do so by modifying the PR description following these instructions: https://intuit.github.io/auto/docs/generated/changelog#additional-release-notes
+4. Once your release PR is merged, check that the release was created successfully with the expected tag + SEMVER (you can also double check that the `release.yaml` workflow in the repo succeeded), and double check the changelog
 
-_*Specifically, each PR included in the release will be assigned to a single changelog section based upon the applied label with the highest `releaseType` that has a `changelogTitle`. 
+*Each PR included in the release will be assigned to a single changelog section based upon the applied label with the highest `releaseType` that has a `changelogTitle`. 
 So, be careful when applying multiple `pr-` labels to the same PR - make sure that the label with the highest priority `releaseType` actually has the changelog section you want the PR to be listed under.
-See also https://intuit.github.io/auto/docs/configuration/autorc#changelog-titles)_
+See also https://intuit.github.io/auto/docs/configuration/autorc#changelog-titles)
+
 
 Docs: https://intuit.github.io/auto/docs
 
-## What happens next [TODO]
+## Auto-pushing to DockerHub [WIP]
 
 Once you have made a new release, 
 a new GH workflow will start to:
