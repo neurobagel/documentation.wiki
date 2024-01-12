@@ -51,21 +51,31 @@ The goal for releases is:
     - Labels with a `releaseType` of "major"/"minor"/"patch" are called SEMVER labels - these are used to calculate the final version bump for a release
 
 ### Our configuration
-You can find our PR label configuration here: [ADD LINK]
+You can find our PR label configuration here: [ADD LINK]  
+The default PR label, if no labels are applied, is `pr-patch` (which also has `"releaseType": "patch"`).
 
-Our current `auto` configuration _only releases when a PR with the `release` **label** applied has been merged_.
+Our current `auto` configuration only releases _when a PR with the `release` **label** applied has been merged_.
 
-When this happens, all the PRs that have been merged since the last release are collected and `auto` looks at the PR label(s) on each to figure out:
+When this happens, all PRs that have been merged since the last release are collected and `auto` looks at the PR label(s) on each to figure out:
   - if the PR should be included in the changelog
-    - note: if a PR has a label of `skip-release` (has `"releaseType": "skip"`) this always takes precedence over other SEMVER labels on the same PR
-  - if so, what changelog heading it should go under (also defined at the label level in `.autorc`)
+    - if a PR has a label of `skip-release` (has `"releaseType": "skip"`) this always takes precedence over other SEMVER labels on the same PR
+    - if so, what changelog heading it should go under (based "changelogTitle" label attribute in `.autorc`)
 
 Finally, `auto` looks for the highest-priority `releaseType` among the included PRs based on their labels, and increments either the major, minor, or patch version accordingly.
 
-### Steps to release
-- To ensure that release changelogs include the desired PRs under the appropriate heading ...
+### Steps to release using labels
+- To ensure that PRs since the last release end up under the appropriate heading in the changelog, when opening a PR, the author should always manually apply at least one special PR label from our `.autorc` config (note: the `pr-patch` label is used by default behind the hood if no labels are applied, but we should try to always intentionally apply these to avoid having to modify changelog sections after a release)
+  - For most changes, the author should choose one* label starting with the `pr-` prefix
+  - If a PR should be excluded from the changelog (e.g., it is some small automation PR that is not user-relevant), the 'skip-release' label should be applied
+- To auto-release after the PR you are working on is merged, apply the `release` label to the PR along with a relevant `pr-` prefixed label (double check: if no `pr-` labels are applied, the default one used _should_ be `pr-patch`)
+- To include extra release notes in the changelog, you can do so by modifying the PR description following the instructions here: https://intuit.github.io/auto/docs/generated/changelog#additional-release-notes
+- Once your release PR is merged, make sure to check that the release was created successfully with the expected tag + SEMVER (you can also double check that the `release.yaml` workflow in the repo succeeded), and double check the changelog
 
-Docs: https://intuit.github.io/auto/index
+_*Specifically, each PR included in the release will be assigned to a single changelog section based upon the applied label with the highest `releaseType` that has a `changelogTitle`. 
+So, be careful when applying multiple `pr-` labels to the same PR - make sure that the label with the highest priority `releaseType` actually has the changelog section you want the PR to be listed under.
+See also https://intuit.github.io/auto/docs/configuration/autorc#changelog-titles)_
+
+Docs: https://intuit.github.io/auto/docs
 
 ## What happens next [TODO]
 
