@@ -107,6 +107,50 @@ An exception is if you want a label to only exist in a specific repo.
 In this case, you should create the label in this repo, 
 it will not be synced or edited by the synchronisation workflow.
 
+### Deleting the same label across multiple repos
+Unlike for label creation/editing, we currently do not have an automatic process to delete labels from all repos if it has been deleted in `neurobagel/planning`, as this should be approached with more caution.
+
+Instead, the following script can be automatically used to delete >=1 labels matching a specific label name, color, and description from all Neurobagel repos.
+
+To use it, update the `LABELS_TO_DELETE` variable as needed.
+
+If the label should be deleted from only a subset of repos, replace the value of `REPOS` with a space-separated string of repository names.
+
+```bash
+#!/bin/bash
+
+# Get all the Neurobagel repos
+REPOS=$(gh repo list neurobagel --json name | jq -r '.[].name')
+
+# NOTE: the color is case-sensitive in the matching, and should not have # in front of it
+LABELS_TO_DELETE=(
+	"labelone,c5def5,test label 1"
+	"labeltwo,7D939A,test label 2"
+)
+
+# NOTE: make sure ${REPOS} doesn't have quotes around it
+for repo in ${REPOS}; do
+	echo "Processing repository: ${repo}..."
+
+	for label in "${LABELS_TO_DELETE[@]}"; do
+		# Get the label attributes
+		IFS="," read -r label_name label_color label_description <<< "$label"
+		
+		# Check if the label exists with the specified name, color, and description
+		# NOTE: we set the label limit -L to something pretty big to ensure all existing labels are fetched
+   		gh label list -R "neurobagel/${repo}" -L 200 --json name,color,description | jq -e ".[] | select(.name == \"$label_name\" and .color == \"$label_color\" and .description == \"$label_description\")" >/dev/null
+
+	if [ $? -eq 0 ]; then
+      		gh label delete "$label_name" --repo "neurobagel/${repo}" --yes
+    	else
+      		echo "Label not found: $label_name"
+    	fi
+  	done
+
+  	echo -e "Finished processing repository: ${repo}\n"
+ done
+```
+
 ### Updating the Personal Access Tokens
 Our GH action workflows rely on https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens .
 Currently they are created by @surchs for the @neurobagel org.
