@@ -77,6 +77,19 @@ directory and whenever one of the template workflows is edited,
 `sync_wf` opens a pull request against our other neurobagel repositories
 to copy or update the workflow there.
 
+[Templates](https://github.com/BetaHuhn/repo-file-sync-action?tab=readme-ov-file#using-templates) can be used to propagate different values of variables to each synchronized workflow.
+These variables can include strings with typical GitHub variable expansion syntax if each repo's workflow needs to use a secret as part of the workflow, with the following behaviour for expansion in the generated/synchronized workflows:
+
+| In template | Turns to | i.e. |
+| ----- | ----- | ----- |
+| `${{ secrets.NOQUOTE }}` | `${{ secrets.NOQUOTE }}` | stays the same |
+| `'${{ secrets.QUOTED }}'` | `${{ secrets.QUOTED }}` | string removed, same outcome as no quotes |                                                                                            
+| `${ secrets.SINGLECURLY }` | `${ secrets.SINGLECURL }` | stays the same |
+| `{{ secrets.BETAHUHN }}` | `[object Object]` | has something unfortunate happen to it during expansion in JavaScript land and gets turned into an object -> effectively still benign |
+
+It seems that as long as there is a `$` in front of the curly braces, they stay the same after the template is applied. And if we forget the `$`, it just turns into useless stuff and breaks, but we still don't leak secrets. 
+
+
 ### Synchronizing issues and labels
 We also want to use consistent labels across our
 repositories without having to re-create them everywhere
