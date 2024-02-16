@@ -36,8 +36,9 @@ IP: 206.12.99.17
 
 API/graph database name | graph backend | port | URL
 ---- | ---- | ---- | ----
-open_neuro | Stardog | 8000 | https://api.neurobagel.org
+open_neuro | GraphDB | 8000 | https://api.neurobagel.org
 federation | N/A | 8080 | https://federate.neurobagel.org
+indi | GraphDB | 8001 | https://indi.neurobagel.org
 
 Server name: `st-viateur`  
 IP: 206.12.89.194
