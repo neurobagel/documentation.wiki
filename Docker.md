@@ -101,3 +101,79 @@ Some important references:
 - https://docs.docker.com/engine/reference/builder/#env
 - https://stackoverflow.com/a/63640896 (this answer mostly explains `ARG`/`ENV` but also covers some info on both `docker run` and `docker compose`)
   - a summary of https://vsupalov.com/docker-arg-env-variable-guide/
+
+## Troubleshooting Docker/Docker Compose recipes
+
+Mostly encountered when trying to deploy our tools on the internal BIC node (where we don't have admin permissions), which involves a network FS from a different machine.
+
+### Running Docker container as non-root user
+
+Sometimes, probably depending on the permissions of a user on the machine they are using to deploy Neurobagel, Docker can be run as the `nobody` user (even though inside the container the user is `root`, by default). This means when the container tries to write to a mounted directory on the host, it might not have permissions to do so (unless the directory has `rwx` permissions for ALL users, which usually isn't the desired setup).
+
+> You can verify what user is being used to write to the host FS by running an interactive bash shell inside the container that uses the volume mount, and trying to write to a mounted test directory with fully open access permissions, e.g.:
+> ```bash
+> docker run -it -v /data/origami/mount_test:/opt/graphdb/home --entrypoint /bin/bash ontotext/graphdb:10.3.1 -c "touch /opt/graphdb/home/hellofromcontainer.txt"
+> ```
+> Then, you can `cd` into the mounted directory on the host and view the file owner/group.
+
+One workaround is to explicitly run the container as a non-root user, using the [`--user` flag in `docker run`](https://docs.docker.com/engine/reference/run/#user), or the [`user` instruction in docker-compose.yml](https://docs.docker.com/compose/compose-file/05-services/#user):
+
+e.g.,
+1. Add following to the relevant service in `docker-compose.yml`:
+```bash
+user: ${CURRENT_UID}
+````
+2. Start the Compose stack with 
+```bash
+CURRENT_UID=$(id -u):$(id -g) docker compose up -d
+```
+
+Useful commands for troubleshooting:
+```bash
+id $USER  # shows uid and all gid and names for current user
+id -gn  # gets name of primary group
+
+# get id of user and primary group
+id -g  # not all shells set $GID
+id -u  # same as $UID
+```
+
+References:
+- https://medium.com/redbubble/running-a-docker-container-as-a-non-root-user-7d2e00f8ee15
+- https://docs.docker.com/compose/compose-file/05-services/#user
+- https://docs.docker.com/engine/reference/run/#user
+- https://dev.to/izackv/running-a-docker-container-with-a-custom-non-root-user-syncing-host-and-container-permissions-26mb
+- https://askubuntu.com/questions/1201352/what-environment-variable-will-report-the-users-primary-group
+
+### Specifying specific subnet for Docker networks
+
+Unless configured to do otherwise, the Docker engine by default will choose a subnet for each Compose network at creation time - this is problematic when an existing subnet needs to be reserved for use on a machine, e.g. for a specific network FS. When this is the case, the network FS becomes unreachable if a conflicting subnet is used by a newly launched Docker network. (Note: By default, each Docker Compose network gets assigned its own subnet.)
+
+There are a few ways to change which subnet is used by a Docker network or Docker container:
+
+- edit `/etc/docker/daemon.json` (see https://github.com/docker/compose/issues/4336#issuecomment-457326123)
+  - you can set `"default-address-pools"`, which will put containers using both docker and docker compose into your desired subnet
+  - setting `"bip"` and `"fixed-cidr"` only seems to affect Docker containers launched not as part of a Compose recipe, which use the default bridge network
+- specify a network subnet in each docker-compose.yml, following https://docs.docker.com/compose/compose-file/06-networks/#ipam
+  - option 1: specify to use the _same_ network in each docker-compose.yml - see example [here](https://stackoverflow.com/questions/38088279/communication-between-multiple-docker-compose-projects) (this is != specifying just the same `subnet` in each docker-compose.yml, which can cause the following issue)
+    ```bash
+    [+] Running 1/0
+    ✘ Network bic_federation_fednet  Error                                                                                  0.0s
+    failed to create network bic_federation_fednet: Error response from daemon: Pool overlaps with other one on this address space
+    ```
+  - option 2: use a custom network per docker-compose.yml, but specify non-conflicting `subnet`s (either /16 or /24)
+    - specifying the same `subnet`, but non-conflicting `ip_range` doesn't seem to be sufficient:
+    ```bash
+    Error response from daemon: cannot create network c800e759f35a326a36f8beac2aa60fc5032a8cc92ede2210a92ba8f4845e9c5f (br-c800e759f35a): conflicts with network 6873e8489de40af4d4a9f7635145fd3ea9753fb4c03f6eafbc6e5fa8fcdde791 (br-6873e8489de4): networks have overlapping IPv4
+    ```
+    - specifying just `ip_range` also seems to not work?
+    ```bash
+    failed to create network bic_federation_fednet: Error response from daemon: Invalid subnet  : invalid CIDR address:
+    ```
+
+Resources:
+- https://docs.docker.com/config/daemon/ipv6/#dynamic-ipv6-subnet-allocation
+- https://docs.docker.com/compose/compose-file/06-networks/#ipam
+- https://forums.docker.com/t/docker-default-address-pool-customization-question/112969
+- https://docs.docker.com/network/network-tutorial-standalone/#use-user-defined-bridge-networks
+- https://stackoverflow.com/questions/38088279/communication-between-multiple-docker-compose-projects
