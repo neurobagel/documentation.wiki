@@ -4,4 +4,8 @@ This serves as a reference of useful things we've learned, internal processes, a
 
 ### Shortcuts
 :warning: our internal docs have moved! :warning: 
-Please find us at HackMD: https://hackmd.io/@neurobagel/BJtqV-Lp6 https://hackmd.io/team/neurobagel?nav=overview
+
+Please find us at HackMD: 
+
+- https://hackmd.io/team/neurobagel?nav=overview
+- https://hackmd.io/@neurobagel/BJtqV-Lp6 
