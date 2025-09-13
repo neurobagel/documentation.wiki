@@ -6,10 +6,11 @@
 - [openneuro-annotations](https://github.com/neurobagel/openneuro-annotations) contains JSONs auto-generated (with some minor manual revisions?) based on our manual spreadsheet annotation of the [**OpenNeuro datalad superdataset**](https://datasets.datalad.org/?dir=/openneuro). ⚠️ This datalad superdataset does not entirely overlap with OpenNeuroDatasets repo (e.g., some datasets exist only in the datalad superdataset).
 
 ## Current process to update and re-process the Neurobagel OpenNeuro forks and graph
+
 1. For datasets that we've annotated (openneuro-annotations):
     1. Clone the original OpenNeuroDatasets repos
     2. Pull any changes to the dataset from the original/upstream repo into our forks of the repos (OpenNeuroDatasets-JSONLD)
-    3. Re-apply our annotations to the `participants.json` found in openneuro-annotations (preserving the original indentation if a `participants.json` already exists!) and push changes to our forks
+    3. Re-apply our annotations from the `participants.json` found in openneuro-annotations (preserving the original indentation if a `participants.json` already exists!) and push changes to our forks
       - i.e., right now, if the Neurobagel data dictionaries need to be updated following a data model change, this must be done in `openneuro-annotations` first
 2. Run the Neurobagel CLI on our forks (OpenNeuroDatasets-JSONLD), making a named copy of the pheno-bids JSONLD in openneuro-annotations
 3. Push any changes to JSONLD files in openneuro-annotations (to keep our public copy of the graph data files up-to-date)
